@@ -23,7 +23,7 @@ Check if the namespace is created:
 ```bash
 kubectl describe ns team1
 ```
-Create a resource policy that will not allow to create more than 5 pods. Validate it by scaling the pods.
+### Create a resource policy that will not allow to create more than 5 pods. Validate it by scaling the pods.
 ```
 apiVersion: v1
 kind: ResourceQuota
