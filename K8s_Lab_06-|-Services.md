@@ -48,7 +48,7 @@ Now let's verify the service
 
 ### Employee Deployment
 
-Create a Employee Deployment Resource. Take a refrence from [k8s_LAB_05 | Deployment](https://github.com/OT-TRAINING/OT-MicroServices-Training/wiki/k8s_LAB_05-%7C-Deployment)
+Create a Employee Deployment Resource.
 
 ### Employee Service Setup
 
