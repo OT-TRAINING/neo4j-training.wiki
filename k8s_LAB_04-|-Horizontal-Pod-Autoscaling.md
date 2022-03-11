@@ -7,15 +7,8 @@
 
 ## Pre-requisites
 
-Run the following commands to create a deployment of metrics server.
-
-```bash
-minikube start --extra-config=controller-manager.horizontal-pod-autoscaler-upscale-delay=1m --extra-config=controller-manager.horizontal-pod-autoscaler-downscale-delay=1m --extra-config=controller-manager.horizontal-pod-autoscaler-sync-period=10s --extra-config=controller-manager.horizontal-pod-autoscaler-downscale-stabilization=1m
-```
-
-```bash
-minikube addons enable metrics-server
-```
+* Metrics Server
+* Horizontal Pod Autoscaler
 
 ### Create a deployment and service of a microservice
 
