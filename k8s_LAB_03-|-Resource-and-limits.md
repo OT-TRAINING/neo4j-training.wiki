@@ -149,3 +149,31 @@ pods             1      5
 requests.cpu     250m   1
 requests.memory  256Mi  1Gi
 ```
+
+Now let's try creating more pods in the same namespace.
+
+```yaml
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: employee-rs
+spec:
+  replicas: 7
+  selector:
+    matchLabels:
+      app: employee
+  template:
+    metadata:
+      labels:
+        app: employee
+    spec:
+      containers:
+      - name: employee
+        image: opstree/empms-employee:1.0
+        ports:
+        - containerPort: 8083
+```
+
+```shell
+kubectl apply -f emp-rs.yaml -n team1
+```
