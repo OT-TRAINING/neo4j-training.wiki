@@ -14,22 +14,22 @@
 
 Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
 ```bash
-kubectl create namespace employee
+kubectl create namespace team1
 ```
 ```bash
-kubectl label namespaces employee environment=dev managed-by=devops --overwrite=true
+kubectl label namespaces team1 environment=dev managed-by=devops --overwrite=true
 ```
 Check if the namespace is created:
 ```bash
-kubectl describe ns employee
+kubectl describe ns team1
 ```
 Create a resource policy that will not allow to create more than 5 pods. Validate it by scaling the pods.
 ```
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: quota
-  namespace: employee
+  name: podquota
+  namespace: team1
 spec:
   hard:
     pods: "5"
@@ -43,12 +43,12 @@ kubectl apply -f resource_quota.yaml
 ```
 To check the resource quota on the namespace
 ```
-kubectl describe resourcequota quota -n employee
+kubectl describe resourcequota podquota -n team1
 ```
 Output will be like:
 ```
-Name:       quota
-Namespace:  employee
+Name:       podquota
+Namespace:  team1
 Resource    Used  Hard
 --------    ----  ----
 pods        0     5
@@ -63,8 +63,8 @@ Edit the above manifest file and save it
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: quota
-  namespace: employee
+  name: podquota
+  namespace: team1
 spec:
   hard:
     requests.cpu: "1"
@@ -80,7 +80,7 @@ kubectl apply -f resource_quota.yaml
 
 Now run the following command to check the resource usage of the namespace:
 ```bash
-kubectl describe resourcequota quota -n employee
+kubectl describe resourcequota podquota -n team1
 ``` 
 
 ### Pods in the namespace, should have request and limit compulsory
@@ -92,7 +92,7 @@ apiVersion: v1
 kind: LimitRange
 metadata:
   name: limitrange
-  namespace: employee
+  namespace: team1
 spec:
   limits:
   - min:
@@ -108,7 +108,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: nginx
-  namespace: employee
+  namespace: team1
 spec:
   containers:
   - name: nginx
@@ -131,16 +131,16 @@ Run the command to create a pod:
 kubectl apply -f pod.yaml
 ```
 
-### After creating the pod, again check the resource usage of the employee namespace
+### After creating the pod, again check the resource usage of the team1 namespace
 
 Resource usage can be checked by command:
 ```bash
-kubectl describe resourcequota quota -n employee
+kubectl describe resourcequota quota -n team1
 ```
 Output will be like:
 ```
-Name:            quota
-Namespace:       employee
+Name:            podquota
+Namespace:       team1
 Resource         Used   Hard
 --------         ----   ----
 limits.cpu       500m   2
