@@ -12,132 +12,140 @@
 
 ### Create a namespace
 
-Create a namespace 'employee' by running the following command:
+Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
 ```bash
 kubectl create namespace employee
 ```
+```bash
+kubectl label namespaces employee environment=dev managed-by=devops --overwrite=true
+```
 Check if the namespace is created:
 ```bash
-kubectl get ns
+kubectl describe ns employee
 ```
-![image](https://github.com/OT-TRAINING/OT-MicroServices-Training/blob/image/image/lab04/namespaces.png)
+Create a resource policy that will not allow to create more than 5 pods. Validate it by scaling the pods.
+```
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: quota
+  namespace: employee
+spec:
+  hard:
+    pods: "5"
+```
+Save the file with resource_quota.yaml
 
+Apply the file via below command
 
-### Create resource quota for the namespace
+```
+kubectl apply -f resource_quota.yaml 
+```
+To check the resource quota on the namespace
+```
+kubectl describe resourcequota quota -n employee
+```
+Output will be like:
+```
+Name:       quota
+Namespace:  employee
+Resource    Used  Hard
+--------    ----  ----
+pods        0     5
 
-Save the following manifest file with the name quota.yaml
+```
+
+### Create resource quota for the namespace(cannot use more than 1 CPU and 2GB of ram)
+
+Edit the above manifest file and save it 
 
 ```
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: mem-cpu
+  name: quota
   namespace: employee
 spec:
   hard:
     requests.cpu: "1"
     requests.memory: 1Gi
-    limits.cpu: "2"
+    limits.cpu: "1"
     limits.memory: 2Gi
+    pods: "5"
 ```
 Run command:
 ```bash
-kubectl apply -f quota.yaml
+kubectl apply -f resource_quota.yaml
 ```
 
 Now run the following command to check the resource usage of the namespace:
 ```bash
-kubectl describe quota -n employee
+kubectl describe resourcequota quota -n employee
 ``` 
 
-### Create a deployment of elasticsearch with resource and limits specified:
+### Pods in the namespace, should have request and limit compulsory
+If someone is not providing the limit and request, in that case it should provide 100m of CPU and 100Mi of RAM by default
+
+Create the manifest file 
 ```
----
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: LimitRange
 metadata:
-  labels:
-    app: empms-es
-  name: empms-es
+  name: limitrange
   namespace: employee
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: empms-es
-  template:
-    metadata:
-      labels:
-        app: empms-es
-    spec:
-      containers:
-      - image: opstree/empms-es:1.0
-        imagePullPolicy: Always
-        name: empms-es
-        resources:
+  limits:
+  - min:
+      memory: 100Mi
+      cpu: 100m
+    type: Container
+
+```
+
+### Create a pod with custom resource and limit for CPU and memory:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: employee
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    resources:
           requests:
             memory: "256Mi"
             cpu: "250m"
           limits:
             memory: "512Mi"
             cpu: "500m"
-        ports:
-        - containerPort: 9200
+    ports:
+    - containerPort: 80
 ```
-Store the above file as es.yaml
 
-Run the command to create a deployment:
+Save the above file as pod.yaml
+
+Run the command to create a pod:
 ```bash
-kubectl apply -f es.yaml
+kubectl apply -f pod.yaml
 ```
 
-### Create a deployment of employee with resource and limits specified:
-
-```
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels:
-    app: empms-employee
-  name: empms-employee
-  namespace: employee
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: empms-employee
-  template:
-    metadata:
-      labels:
-        app: empms-employee
-    spec:
-      containers:
-      - image: aashutosh19/em
-        imagePullPolicy: Always
-        name: empms-employee
-        resources:
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
-        ports:
-        - containerPort: 8083
-```
-
-Save the above file as emp.yaml
-
-Run the command to create a deployment:
-```bash
-kubectl apply -f emp.yaml
-```
-
-### After creating the deployments, again check the resource usage of the employee namespace
+### After creating the pod, again check the resource usage of the employee namespace
 
 Resource usage can be checked by command:
 ```bash
-kubectl describe quota -n employee
+kubectl describe resourcequota quota -n employee
 ```
-![image](https://github.com/OT-TRAINING/OT-MicroServices-Training/blob/image/image/lab04/quota.png)
+Output will be like:
+```
+Name:            quota
+Namespace:       employee
+Resource         Used   Hard
+--------         ----   ----
+limits.cpu       500m   2
+limits.memory    512Mi  2Gi
+pods             1      5
+requests.cpu     250m   1
+requests.memory  256Mi  1Gi
+```
