@@ -116,7 +116,10 @@ spec:
         memory: "100Mi"
 
 ```
-
+Create the manifest file save the file with limitrange.yaml
+```
+kubectl apply -f limitrange.yaml
+```
 ### Create a pod with custom resource and limit for CPU and memory:
 ```
 apiVersion: v1
