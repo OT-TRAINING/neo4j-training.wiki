@@ -46,11 +46,11 @@ Save the file with resource_quota.yaml
 Apply the file via below command
 
 ```
-kubectl apply -f resource_quota.yaml -n team1
+kubectl apply -f resource_quota.yaml 
 ```
 To check the resource quota on the namespace
 ```
-kubectl describe resourcequota podquota -n team1
+kubectl describe resourcequota podquota 
 ```
 Output will be like:
 ```
@@ -81,12 +81,12 @@ spec:
 ```
 Run command:
 ```bash
-kubectl apply -f resource_quota.yaml -n team1
+kubectl apply -f resource_quota.yaml 
 ```
 
 Now run the following command to check the resource usage of the namespace:
 ```bash
-kubectl describe resourcequota podquota -n team1
+kubectl describe resourcequota podquota 
 ``` 
 
 ### Pods in the namespace, should have request and limit compulsory
@@ -132,14 +132,14 @@ Save the above file as pod.yaml
 
 Run the command to create a pod:
 ```bash
-kubectl apply -f pod.yaml -n team1
+kubectl apply -f pod.yaml 
 ```
 
 ### After creating the pod, again check the resource usage of the team1 namespace
 
 Resource usage can be checked by command:
 ```bash
-kubectl describe resourcequota quota -n team1
+kubectl describe resourcequota quota
 ```
 Output will be like:
 ```
@@ -179,22 +179,22 @@ spec:
 ```
 
 ```shell
-kubectl apply -f emp-rs.yaml -n team1
+kubectl apply -f emp-rs.yaml 
 ```
 
 ### Clean Up
 
 Delete the resource quota applied on the namespace
 ```
-Kubectl delete -f resource_quota.yaml -n team1
+Kubectl delete -f resource_quota.yaml 
 ```
 Delete the Pod created
 ```
-kubectl delete -f pod.yaml -n team1
+kubectl delete -f pod.yaml 
 ```
 Delete the replicaset created
 ```
-kubectl delete -f emp-rs.yaml -n team1
+kubectl delete -f emp-rs.yaml 
 ```
 
 Now switch into the  namespace default & delete the namespace team1
