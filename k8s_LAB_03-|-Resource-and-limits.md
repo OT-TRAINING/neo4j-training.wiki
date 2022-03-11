@@ -145,11 +145,12 @@ kubectl apply -f pod.yaml
 
 Output will be like:
 ```
-   Limits:
-      cpu:     100m
+    Restart Count:  0
+    Limits:
+      cpu:     300m
       memory:  156Mi
     Requests:
-      cpu:        100m
+      cpu:        200m
       memory:     56Mi
 
 ```
@@ -158,7 +159,7 @@ Output will be like:
 
 Resource usage can be checked by command:
 ```bash
-kubectl describe resourcequota quota
+kubectl describe resourcequota podquota
 ```
 Output will be like:
 ```
