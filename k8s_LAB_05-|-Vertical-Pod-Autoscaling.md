@@ -13,6 +13,7 @@
 ```
 The instructions below walk you through deploying the Vertical Pod Autoscaler on a cluster. They describe how to:
 
+ Create a namespace
  Verify that the Kubernetes Metrics Server has been installed on the cluster.
  Verify the Vertical Pod Autoscaler has been installed on the cluster.
  Deploy a sample application.
@@ -20,6 +21,27 @@ The instructions below walk you through deploying the Vertical Pod Autoscaler on
  View the recommendation.
  Clean up, by removing the sample application.
 ```
+
+### Create a namespace
+
+Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
+```bash
+kubectl create namespace team1
+```
+```bash
+kubectl label namespaces team1 environment=dev managed-by=devops --overwrite=true
+```
+Check if the namespace is created:
+```bash
+kubectl describe ns team1
+```
+
+Now switch into the  namespace team1
+
+```
+kubectl config set-context $(kubectl config current-context) --namespace=team1
+```
+
 ### Verify the Metrics Server
 ```
 kubectl -n kube-system get deployment/metrics-server
@@ -188,4 +210,15 @@ Events:          <none>
 Remove the sample application by following command:
 ```
 kubectl delete -f appExample.yaml
+```
+Remove the Vertical Auto Scaler which we have created above
+```
+kubectl delete -f vpa.yaml
+```
+
+Switch from the current namespaces to any other and delete the namespace which we have created above team1
+```
+kubectl config set-context $(kubectl config current-context) --namespace=default
+
+kubectl delete ns team1
 ```
