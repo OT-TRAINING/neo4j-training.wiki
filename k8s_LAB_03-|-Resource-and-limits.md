@@ -94,16 +94,26 @@ If someone is not providing the limit and request, in that case it should provid
 
 Create the manifest file 
 ```
-apiVersion: v1
-kind: LimitRange
+apiVersion: "v1"
+kind: "LimitRange"
 metadata:
-  name: limitrange
+  name: "resource-limits"
 spec:
   limits:
-  - min:
-      memory: 100Mi
-      cpu: 100m
-    type: Container
+    -
+      type: "Container"
+      max:
+        cpu: "2"
+        memory: "1Gi"
+      min:
+        cpu: "100m"
+        memory: "4Mi"
+      default:
+        cpu: "300m"
+        memory: "200Mi"
+      defaultRequest:
+        cpu: "200m"
+        memory: "100Mi"
 
 ```
 
@@ -118,12 +128,10 @@ spec:
   - name: nginx
     image: nginx:1.14.2
     resources:
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
+      requests:
+        memory: "56Mi"
+      limits:
+        memory: "156Mi"
     ports:
     - containerPort: 80
 ```
@@ -133,6 +141,17 @@ Save the above file as pod.yaml
 Run the command to create a pod:
 ```bash
 kubectl apply -f pod.yaml 
+```
+
+Output will be like:
+```
+   Limits:
+      cpu:     100m
+      memory:  156Mi
+    Requests:
+      cpu:        100m
+      memory:     56Mi
+
 ```
 
 ### After creating the pod, again check the resource usage of the team1 namespace
