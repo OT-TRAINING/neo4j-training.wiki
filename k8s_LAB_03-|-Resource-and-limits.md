@@ -6,7 +6,7 @@
 
 * Resource and limits
 
-* namespaces
+* Namespaces
 
 * Quota
 
@@ -23,13 +23,20 @@ Check if the namespace is created:
 ```bash
 kubectl describe ns team1
 ```
+
+Now switch into the  namespace team1
+
+```
+kubectl config set-context $(kubectl config current-context) --namespace=team1
+```
+
+
 ### Create a resource policy that will not allow to create more than 5 pods. Validate it by scaling the pods.
 ```
 apiVersion: v1
 kind: ResourceQuota
 metadata:
   name: podquota
-  namespace: team1
 spec:
   hard:
     pods: "5"
@@ -39,7 +46,7 @@ Save the file with resource_quota.yaml
 Apply the file via below command
 
 ```
-kubectl apply -f resource_quota.yaml 
+kubectl apply -f resource_quota.yaml -n team1
 ```
 To check the resource quota on the namespace
 ```
@@ -64,7 +71,6 @@ apiVersion: v1
 kind: ResourceQuota
 metadata:
   name: podquota
-  namespace: team1
 spec:
   hard:
     requests.cpu: "1"
@@ -75,7 +81,7 @@ spec:
 ```
 Run command:
 ```bash
-kubectl apply -f resource_quota.yaml
+kubectl apply -f resource_quota.yaml -n team1
 ```
 
 Now run the following command to check the resource usage of the namespace:
@@ -92,7 +98,6 @@ apiVersion: v1
 kind: LimitRange
 metadata:
   name: limitrange
-  namespace: team1
 spec:
   limits:
   - min:
@@ -108,7 +113,6 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: nginx
-  namespace: team1
 spec:
   containers:
   - name: nginx
@@ -128,7 +132,7 @@ Save the above file as pod.yaml
 
 Run the command to create a pod:
 ```bash
-kubectl apply -f pod.yaml
+kubectl apply -f pod.yaml -n team1
 ```
 
 ### After creating the pod, again check the resource usage of the team1 namespace
@@ -176,4 +180,24 @@ spec:
 
 ```shell
 kubectl apply -f emp-rs.yaml -n team1
+```
+
+### Clean Up
+
+Delete the resource quota applied on the namespace
+```
+Kubectl delete -f resource_quota.yaml -n team1
+```
+Delete the Pod created
+```
+kubectl delete -f pod.yaml -n team1
+```
+Delete the replicaset created
+```
+kubectl delete -f emp-rs.yaml -n team1
+```
+
+Now switch into the  namespace default & delete the namespace team1
+```
+kubectl delete ns team1
 ```
