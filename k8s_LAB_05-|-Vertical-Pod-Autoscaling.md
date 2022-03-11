@@ -7,54 +7,40 @@
 ## Pre-requisites
 
 * Metrics Server
+* Vertical Pod Autoscaler
 
 ## Theory
 ```
 The instructions below walk you through deploying the Vertical Pod Autoscaler on a cluster. They describe how to:
 
- Verify that the Kubernetes Metrics Server has been installed on a cluster.
- Download and deploy the Vertical Pod Autoscaler.
+ Verify that the Kubernetes Metrics Server has been installed on the cluster.
+ Verify the Vertical Pod Autoscaler has been installed on the cluster.
  Deploy a sample application.
  View the scaling operation in action.
  View the recommendation.
- Clean up, by removing the sample application and the Vertical Pod Autoscaler.
+ Clean up, by removing the sample application.
 ```
 ### Verify the Metrics Server
 ```
 kubectl -n kube-system get deployment/metrics-server
 ```
-If command return the error "Not Found", deploy the Metric Server by following below steps:-
-
+Output will be like:
 ```
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-```
-Now Again hit the command 
-```
-kubectl -n kube-system get deployment/metrics-server
+NAME             READY   UP-TO-DATE   AVAILABLE 
+metrics-server   1/1     1            1         
 ```
 
-### Download and Deploy the Vertical Pod Autoscaler
-1. Download the Vertical Pod Autoscaler source code from GitHub. For example, by entering:
-```
-git clone -b vpa-release-0.8 https://github.com/kubernetes/autoscaler.git
-```
-2. Change to the vertical-pod-autoscaler directory:
-```
-cd autoscaler/vertical-pod-autoscaler
-```
-3. If you have previously deployed the Vertical Pod Autoscaler, delete it by entering:
-```
-./hack/vpa-down.sh
-```
-4. Deploy the Vertical Pod Autoscaler by entering:
-```
-./hack/vpa-up.sh
-```
-5. Verify that the Vertical Pod Autoscaler pods have been created successfully by entering:
+### Verify the Vertical Pod Autoscaler
+Verify that the Vertical Pod Autoscaler pods  by entering command:
 ```
 kubectl get pods -n kube-system
 ```
-
+Output will be like:
+```
+vpa-admission-controller-5f8bb8c868-wbz4t   1/1     Running 
+vpa-recommender-65bc4c87-xqmfz              1/1     Running 
+vpa-updater-568c8bdd7-wxr9q                 1/1     Running
+```
 
 ### Create a deployment inside Kubernetes cluster with resources and limits.
 
@@ -86,16 +72,14 @@ spec:
             - "while true; do timeout 0.5s yes >/dev/null; sleep 0.5s; done"
      
 ```
-The above manifest file will create deployment. 
-
-Save the above manifest file as appExample.yaml
+The above manifest file will create deployment save the above manifest file as appExample.yaml
 
 Run the following command to create the deployment
 
 ```bash
 kubectl apply -f appExample.yaml
 ```
-Check if the deployment is created by following commands
+Check deployment is created by following commands:
 ```bash
 kubectl get deployment
 ```
@@ -157,7 +141,7 @@ View the recommendations made by the Vertical Pod Autoscaler (specifically, by t
 kubectl describe vpa/master-vpa
 ```
 
-Output will be:
+Output will be like:
 ```
 Spec:
   Resource Policy:
@@ -203,10 +187,5 @@ Events:          <none>
 
 Remove the sample application by following command:
 ```
-kubectl delete -f examples/hamster.yaml
-```
-
-In the vertical-pod-autoscaler directory, delete the Vertical Pod Autoscaler deployment by following command:
-```
-./hack/vpa-down.sh
+kubectl delete -f appExample.yaml
 ```
