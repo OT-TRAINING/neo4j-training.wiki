@@ -246,7 +246,7 @@ empms-attendance   NodePort    10.100.21.141   <none>        8081:32055/TCP
 
 ```
 
-For access the application pick the nodeip and hit(http://nodeip:32055) on the browser
+For access the application pick the nodeip and hit(http://nodeip:32055/attendance/healthz) on the browser
 
 Output will be like
 ```
