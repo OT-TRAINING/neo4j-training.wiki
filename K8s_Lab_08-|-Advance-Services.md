@@ -263,9 +263,12 @@ r+--------------------+
 
 Delete all the services by following command
 ```
-kubectl delete -f external_service.yaml
+kubectl delete -f external_service.yaml -f headless_service.yaml -f normal_service.yaml
 ```
-
+Delete all the deployments by following commands
+```
+kubectl delete -f mongo_deploy.yaml
+```
 Switch from the current namespaces to any other and delete the namespace which we have created above team1
 ```
 kubectl config set-context $(kubectl config current-context) --namespace=default
