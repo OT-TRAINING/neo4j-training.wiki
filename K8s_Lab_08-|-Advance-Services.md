@@ -186,28 +186,6 @@ Address: 192.168.15.243
 
 ```
 
-## ExternalName
-### Connect a RDS endpoint as Kubernetes external service.
-
-Creating an ExternalName Service
-```
-apiVersion: v1
-kind: Service
-metadata:
- name: external-service
-spec:
- type: ExternalName
- externalName: database-1.conxhwqg4ksg.us-east-1.rds.amazonaws.com
- ports:
- - port: 80
-```
-Save the above manifest as external_service.yaml
-
-Now create the external service by following command
-```
-kubectl apply  -f external_service.yaml
-```
-
 ## External Service
 ### Connect a RDS endpoint as Kubernetes external service.
 
