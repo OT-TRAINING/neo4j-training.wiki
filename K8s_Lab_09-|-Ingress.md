@@ -324,7 +324,7 @@ spec:
             service:
               name: empms-attendance
               port:
-                number: 8081
+                number: 8082
 ```
 Save the above manifest  attendance_ingress.yaml
 
@@ -348,7 +348,7 @@ spec:
             service:
               name: empms-salary
               port:
-                number: 8082
+                number: 8081
 ```
 Save the above manifest  salary_ingress.yaml
 
