@@ -43,6 +43,163 @@ Now switch into the  namespace team1
 kubectl config set-context $(kubectl config current-context) --namespace=team1
 ```
 
+## Headless 
+### Let's create the deployment for the mongo application 
+
+```
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-deployment
+  labels:
+    app: mongodb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:latest
+        ports:
+        - containerPort: 27017
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          value: root
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          value: password
+      
+```
+Save the above manifest as mongo_deploy.yaml
+
+Now create the deployment of mongodb by following command
+```
+kubectl apply  -f mongo_deploy.yaml
+```
+
+### Create the normal service to expose the above application
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-normal-service
+spec:
+  selector:
+    app: mongodb
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+```
+Save the above manifest as normal-service.yaml
+
+Now create the normal service by following command
+```
+kubectl apply  -f normal_service.yaml
+```
+
+
+### Create the headless service to expose the above application
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-headless-service
+spec:
+  selector:
+    app: mongodb
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+  clusterIP: None
+```
+Save the above manifest as headless_service.yaml
+
+Now create the headless service by following command
+```
+kubectl apply  -f headless_service.yaml
+```
+
+### Verify the exposed services
+Check the application's pod status
+```
+kubectl get pod
+```
+Output will be like
+```
+NAME                               READY   STATUS    RESTARTS   
+mongodb-deployment-858fd9dbf8-wn9v7   1/1  Running   0         
+```
+
+Check the service to access the applications
+```
+kubectl get svc
+```
+Output will be like
+```
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   
+mongo-headless-service   ClusterIP   None             <none>        27017/TCP  
+mongo-normal-service     ClusterIP   10.100.104.106   <none>        27017/TCP              
+```
+
+Now that its all running, now access the mongo pod and execute a few commands to test the service.
+```
+kubectl exec -it mongodb-deployment-858fd9dbf8-wn9v7  bash
+If you don't see a command prompt, try pressing enter.
+root@mongodb-deployment-858fd9dbf8-wn9v7:/# 
+```
+Lets run nslookup on each service to see what DNS entries exist. If we nslookup mongo-normal-service one DNS entry and cluster IP is returned, where nslookup mongo-headless-service returns the associated Pod IPs with the service DNS.
+
+Output will be like 
+```
+root@mongodb-deployment-858fd9dbf8-wn9v7:/# nslookup mongo-normal-service
+Server:		10.100.0.10
+Address:	10.100.0.10#53
+
+Name:	mongo-normal-service.team1.svc.cluster.local
+Address: 10.100.104.106
+
+```
+```
+root@mongodb-deployment-858fd9dbf8-wn9v7:/# nslookup mongo-headless-service
+Server:		10.100.0.10
+Address:	10.100.0.10#53
+
+Name:	mongo-headless-service.team1.svc.cluster.local
+Address: 192.168.15.243
+
+```
+
+## ExternalName
+### Connect a RDS endpoint as Kubernetes external service.
+
+Creating an ExternalName Service
+```
+apiVersion: v1
+kind: Service
+metadata:
+ name: external-service
+spec:
+ type: ExternalName
+ externalName: database-1.conxhwqg4ksg.us-east-1.rds.amazonaws.com
+ ports:
+ - port: 80
+```
+Save the above manifest as external_service.yaml
+
+Now create the external service by following command
+```
+kubectl apply  -f external_service.yaml
+```
 
 ## External Service
 ### Connect a RDS endpoint as Kubernetes external service.
