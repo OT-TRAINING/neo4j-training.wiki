@@ -127,7 +127,7 @@ Now create the attendance application by following command
 kubectl apply  -f attendance_deploy.yaml
 ```
 
-### Create the service(type ClusterIP) to expose the both above application internally
+### Create the service(type ClusterIP) to expose the above application internally
 
 ```
 kind: Service
@@ -149,26 +149,6 @@ Now create the mysql service by following command
 kubectl apply  -f mysql_service.yaml
 ```
 
-```
-kind: Service
-apiVersion: v1
-metadata:
-  name: empms-attendance
-spec:
-  type: ClusterIP
-  selector:
-    app: empms-attendance
-  ports:
-  - protocol: TCP
-    port: 8081
-```
-Save the above manifest as attendance_service.yaml
-
-Now create the attendance service by following command
-```
-kubectl apply  -f attendance_service.yaml
-```
-
 ### Verify the application and exposed services
 Check the application's pod status
 ```
@@ -188,7 +168,6 @@ kubectl get svc
 Output will be like
 ```
 NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   
-empms-attendance   ClusterIP    10.100.21.141   <none>        8081/TCP   
 empms-db           ClusterIP    10.100.12.170   <none>        3306/TCP 
        
 ```
@@ -212,9 +191,9 @@ Output will be like:
 
 
 ## NodePort
-Now, Let's expose the Attendance application to public via service type NodePort.
+Expose the Attendance application to NodePort for accessing it outside.
 
-### Let's modify the above attendance service manifest for NodePort service
+### Let's create the NodePort service to expose the attendance 
 
 ```
 kind: Service
@@ -235,7 +214,7 @@ Now create the service type nodeport by following command
 kubectl apply  -f attendance_nodeport.yaml
 ```
 ### Verify the exposed services
-Check the External IP to access the applications
+Check the service to access the applications
 ```
 kubectl get svc
 ```
@@ -258,7 +237,8 @@ Output will be like
 ```
 
 ## LoadBalancer
-Now, Let's expose the application to public via another method which is LoadBalancer.
+Now, let's deploy and expose frontend service using Load-Balancer.
+
 
 ### Let's create the deployment for the application
 
@@ -315,7 +295,7 @@ Now create the service type loadbalancer by following command
 kubectl apply  -f frontend_service.yaml
 ```
 ### Verify the exposed services
-Check the both application's pod status
+Check the application's pod status
 ```
 kubectl get pod
 ```
