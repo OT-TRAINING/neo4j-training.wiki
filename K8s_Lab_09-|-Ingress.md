@@ -116,7 +116,7 @@ kubectl apply  -f frontend_service.yaml
 ```
 
 ### Create the Ingress to expose the above application
-Replace the name frontend with your team name in the below host section in the manifest file.
+Replace frontend.k8slearning.tk with your host name in the below host section in the manifest file.
 
 ```
 apiVersion: networking.k8s.io/v1
@@ -145,7 +145,8 @@ kubectl apply  -f ingress.yaml
 ```
 
 ### Note 
-Add this entry in your /etc/hosts file. Replace frontend with your team name
+Add this entry in your /etc/hosts file. 
+Replace frontend.k8slearning.tk with your host name which you have mention in above manifest.
 ```
 54.70.14.10    frontend.k8slearning.tk
 ```
@@ -184,7 +185,7 @@ frontend-ingress   nginx   frontend.k8slearning.tk   af8d544a446f34e9abeabc39beb
 
            
 ```
-Now that its all running, curl or hit on the browser domain name which you have mention in the Ingress manifest.
+Now that its all running, curl or hit on the browser host name which you have mention above in the Ingress manifest.
 ```
 curl frontend.k8slearning.tk
 ```
@@ -391,20 +392,20 @@ salary-ingress       nginx   *                         af8d544a446f34e9abeabc39b
 ```
 Now that its all running, curl or hit on the browser domain name which you have mention in the Ingress manifest.
 ```
-curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/salary
+curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/salary/healthz
 ```
 
 Output will be like
 ```
-404 page not found
+{"error":"Elasticsearch is not running"}
 ```
 ```
-curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/attendance
+curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/attendance/healthz
 ```
 
 Output will be like
 ```
-404 page not found
+{"error":"MySQL connection is not up"}
 ```
 ## Cleanup
 
