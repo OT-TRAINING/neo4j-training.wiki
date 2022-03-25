@@ -405,7 +405,7 @@ kubectl delete -f ingress.yaml
 ```
 Delete the deployment by following command
 ```
-kubectl delete -f frontend_deploy.yaml salary_deploy.yaml -f attendance_deploy.yaml
+kubectl delete -f frontend_deploy.yaml -f salary_deploy.yaml -f attendance_deploy.yaml
 ```
 
 Switch from the current namespaces to any other and delete the namespace which we have created above team1
