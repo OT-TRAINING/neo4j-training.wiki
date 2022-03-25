@@ -17,7 +17,6 @@ The instructions below walk you through deploying the services and applications.
 
  Create a namespace
  Deploy a MongoDB application deployment.
- Test the connectivity a remote pod using mongo client.
  Create a headless service for the connectivity of MongoDB.
  Connect a RDS endpoint as Kubernetes external service.
  Clean up all the services and deployments.
