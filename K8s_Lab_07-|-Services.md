@@ -137,7 +137,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: empms-db
+    app: empms
   ports:
   - protocol: TCP
     port: 3306
