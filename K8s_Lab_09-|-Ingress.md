@@ -22,7 +22,7 @@ The instructions below walk you through deploying the Ingress. They describe how
 
  Create a namespace
  Verify the Ingress Controller
- Frontend service the traffic with the domain called <your-team-name>k8slearning.tk.
+ Frontend service the traffic with the domain called <your-team-name>.k8slearning.tk.
  Expose attendance and salary application on different paths
     Attendance - /attendance
     Salary - /salary
