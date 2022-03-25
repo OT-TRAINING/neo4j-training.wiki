@@ -158,6 +158,14 @@ root@mongodb-deployment-858fd9dbf8-wn9v7:/#
 ```
 Lets run nslookup on each service to see what DNS entries exist. If we nslookup mongo-normal-service one DNS entry and cluster IP is returned, where nslookup mongo-headless-service returns the associated Pod IPs with the service DNS.
 
+### Note
+```
+If nslookup is not exist, just update the pod by following command
+apt update
+install nslookup by following command
+apt install dnsutils
+```
+
 Output will be like 
 ```
 root@mongodb-deployment-858fd9dbf8-wn9v7:/# nslookup mongo-normal-service
