@@ -16,6 +16,7 @@
 ## Note
 In this lab we will understand the Ingress via Nginx
 
+
 ## Steps
 ```
 The instructions below walk you through deploying the Ingress. They describe how to:
@@ -54,11 +55,10 @@ kubectl get po -n ingress-nginx
 ```
 Output will be like
 ```
-NAME                                        READY   STATUS      RESTARTS   
-ingress-nginx-admission-create-b779d        0/1     Completed   0          
-ingress-nginx-admission-patch-qjlbh         0/1     Completed   0          
-ingress-nginx-controller-54d8b558d4-slqjm   1/1     Running     0          
+NAME                                        READY   STATUS   RESTARTS    
+nginx-ingress-controller-7ff6b5c557-5jnbl   1/1     Running   0                 
 ```
+
 ## Ingress
 ### Let's create the deployment for the frontend application 
 
@@ -144,6 +144,12 @@ Now create the Ingress by following command
 kubectl apply  -f ingress.yaml
 ```
 
+### Note 
+Add this entry in your /etc/hosts file. Replace frontend with your team name
+```
+54.70.14.10    frontend.k8slearning.tk
+```
+
 ### Verify the exposed services
 Check the application's pod status
 ```
@@ -174,7 +180,7 @@ kubectl get ingress
 Output will be like
 ```
 NAME               CLASS   HOSTS                          ADDRESS                                                                  PORTS
-frontend-ingress   nginx   frontend.k8slearning.tk   a64337eebf159420e97fe355ebf4fea3-528428697.us-east-1.elb.amazonaws.com   80          
+frontend-ingress   nginx   frontend.k8slearning.tk   af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com  80          
 
            
 ```
@@ -300,32 +306,17 @@ Now create the service type clusterIP by following command
 ```
 kubectl apply  -f attendance_service.yaml
 ```
-### Now Modify the above ingress for the path /salary and /attendance
+### Now create the ingress for attendance and salary
 ```
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: frontend-ingress
+  name: attendance-ingress
 spec:
   ingressClassName: nginx
   rules:
-  - host: "frontend.k8slearning.tk"
-    http:
+  - http:
       paths:
-        - pathType: Prefix
-          path: "/"
-          backend:
-            service:
-              name: empms-frontend
-              port:
-                number: 5000
-        - pathType: Prefix
-          path: "/salary"
-          backend:
-            service:
-              name: empms-salary
-              port:
-                number: 8082
         - pathType: Prefix
           path: "/attendance"
           backend:
@@ -334,13 +325,36 @@ spec:
               port:
                 number: 8081
 ```
-Save the above manifest  ingress.yaml
+Save the above manifest  attendance_ingress.yaml
 
 Now apply the Ingress by following command
 ```
-kubectl apply  -f ingress.yaml
+kubectl apply  -f attendance_ingress.yaml
 ```
+```
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: salary-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+  - http:
+      paths:
+        - pathType: Prefix
+          path: "/salary"
+          backend:
+            service:
+              name: empms-salary
+              port:
+                number: 8082
+```
+Save the above manifest  salary_ingress.yaml
 
+Now apply the Ingress by following command
+```
+kubectl apply  -f salary_ingress.yaml
+```
 ### Verify the exposed services
 Check the application's pod status
 ```
@@ -371,14 +385,13 @@ kubectl get ingress
 ```
 Output will be like
 ```
-NAME               CLASS   HOSTS                          ADDRESS                                                                  PORTS
-frontend-ingress   nginx   frontend.k8slearning.tk   a64337eebf159420e97fe355ebf4fea3-528428697.us-east-1.elb.amazonaws.com   80          
-
-           
+NAME               CLASS   HOSTS                          ADDRESS                                                                  PORTS    
+attendance-ingress   nginx   *                         af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com   80      
+salary-ingress       nginx   *                         af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com   80            
 ```
 Now that its all running, curl or hit on the browser domain name which you have mention in the Ingress manifest.
 ```
-curl frontend.k8slearning.tk/salary
+curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/salary
 ```
 
 Output will be like
@@ -386,7 +399,7 @@ Output will be like
 404 page not found
 ```
 ```
-curl frontend.k8slearning.tk/attendance
+curl af8d544a446f34e9abeabc39beb9b4fa-1963378242.us-west-2.elb.amazonaws.com/attendance
 ```
 
 Output will be like
@@ -401,7 +414,7 @@ kubectl delete -f frontend_service.yaml -f salary_service.yaml -f attendance_ser
 ```
 Delete  the Ingress by following command
 ```
-kubectl delete -f ingress.yaml
+kubectl delete -f ingress.yaml -f attendance_ingress.yaml -f salary_ingress.yaml
 ```
 Delete the deployment by following command
 ```
