@@ -226,7 +226,7 @@ root@mysql-client:/#
 ```
 Let's test the mysql connection via below command
 ```
-mysql -h external-service -uadmin -pAbhidatabase -e "show databases;"
+mysql -h external-svc -uadmin -pAbhidatabase -e "show databases;"
 ```
 
 Output will be like 
