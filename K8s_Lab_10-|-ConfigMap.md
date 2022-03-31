@@ -1,4 +1,4 @@
-# K8s_Lab_10| ConfigMap
+# K8s_Lab_11| ConfigMap
 
 ## Problem Statement
 
