@@ -1,18 +1,15 @@
 # K8s_Lab_10| ConfigMap
 
-In this lab, we will try to understand the concepts and working of  ConfigMap
-in Kubernetes
-## Pre-requisites
-- Deployment
-
-## Steps
+## Problem Statement
 
 In this lab, we are going to understand the concept of ConfigMap:-
-- Deploy the Gateway application inside Kubernetes.
-- Externalize the configuration of gateway configuration and mount it to gateway pod.
-- Create another configmap with key-value data and mount it to the attendance application.
+- Deploy the attendance application inside Kubernetes.
+- Mount the attendance property file inside the attendance pod.
+- Update the existing attendance deployment to use specific key-value from ConfigMap.
+- Update attendance to mount all the property as environment variable from ConfigMao
 
-## Headless
+
+
 ### Create ConfigMap for gateway application
 
 ```yaml
