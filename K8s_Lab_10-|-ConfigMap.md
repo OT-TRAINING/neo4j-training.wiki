@@ -6,9 +6,7 @@ In this lab, we are going to understand the concept of ConfigMap:-
 - Deploy the attendance application inside Kubernetes.
 - Mount the attendance property file inside the attendance pod.
 - Update the existing attendance deployment to use specific key-value from ConfigMap.
-- Update attendance to mount all the property as environment variable from ConfigMao
-
-
+- Update attendance to mount all the properties as environment variables from ConfigMap.
 
 ### Create ConfigMap for gateway application
 
