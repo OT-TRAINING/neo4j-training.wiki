@@ -65,7 +65,7 @@ spec:
   - protocol: TCP
     port: 3306
 ```
-Save the above manifest file as mysql_service.yaml and create the service  of mysql application by following command
+Save the above manifest file as mysql_service.yaml and create the service  of mysql application by execute following command
 ```
 kubectl apply -f mysql_service.yaml
 ```
