@@ -4,6 +4,31 @@
 
 In this lab, we are going to understand the concept of Provisioning of PV static and Dynamically:-
 
+### Before you Begin, Pre-requisites : 
+
+* Namespace 
+
+### Create a namespace
+
+Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
+```bash
+kubectl create namespace team1
+```
+```bash
+kubectl label namespaces team1 environment=dev managed-by=devops --overwrite=true
+```
+Check if the namespace is created:
+```bash
+kubectl describe ns team1
+```
+
+Now switch into the  namespace team1
+
+```
+kubectl config set-context $(kubectl config current-context) --namespace=team1
+```
+
+
 ## Static Provisioning
 
 - Create a pv with 5 GB size.
