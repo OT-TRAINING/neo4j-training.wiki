@@ -28,7 +28,8 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 ## Plain text  into base64
 
 Create a secret for the environment variables of MySQL
-```echo -n "root" | base64 
+```
+echo -n "root" | base64 
 ```
 Output:
 ```
@@ -42,6 +43,12 @@ Output:
 ```
 cGFzc3dvcmQ=
 ```
+echo -n "attendancedb" | base64
+
+```
+Output:
+```
+YXR0ZW5kYW5jZWRi
 ## Part 1
 Mysql deployment using sceret as a property file.
 
@@ -312,7 +319,7 @@ mysql> SELECT database();
 
 - In this deployment we had define  the environmnet varibles reference from the property file that we had created as a sceret.You can see this in specification section of containers section of mysql deployment manifest file ,where we used ***envfrom*** and used ***secretRef*** to refer the secret we have created.
 
-Part 3
+## Part 3
 In this part will give the key-value refernce vales as a enviroment that we have mentioned in While create the secret.
 Update the existing mysql  deployment to use specific key-value from Secret.
 
