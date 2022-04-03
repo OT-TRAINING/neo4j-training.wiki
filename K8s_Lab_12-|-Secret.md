@@ -54,10 +54,11 @@ Output:
 ```
 YXR0ZW5kYW5jZWRi
 ```
+Use all these generated values while creating secret.
 ## Part 1
 Mysql deployment using sceret as a property file.
 
-First create a screte for mysql deploment.
+First create a sceret for mysql deployment.
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -76,7 +77,7 @@ Now create the secret for  mysql application by execute following command
 ```
 kubectl apply -f mysql_secret.yaml
 ```
-To  list the create secret run the following command
+To  list the created secret run the following command
 ```
 kubectl get secret
 
@@ -198,7 +199,7 @@ mysql> SELECT database();
 
 
 ```
-The result  null, meaning a database is not currently selected.Then we are using attenbancedb database that we had passed in secret as aproperty filr.
+The result  null, meaning a database is not currently selected.Then we are using attenbancedb database that we had passed in secret as a property file.
 
 Try to login with other user or incorrect password or use the database that does not mentioned in secret.Are you able to to login with incorrect credentials.
 
@@ -263,7 +264,7 @@ empms-db-6d9f8db9fc-znjv7   1/1     Running      0
 ```
 Now access the pod by running following  command
 ```
-kubectl exec -it empms-db-798b7fcf4c-h8wvm -- sh
+kubectl exec -it empms-db-6d9f8db9fc-znjv7 -- sh
 ```
 Now login into database  using the username and password set in  the secret.
 ```
@@ -325,8 +326,8 @@ mysql> SELECT database();
 - In this deployment we had define  the environmnet varibles reference from the property file that we had created as a sceret.You can see this in specification section of containers section of mysql deployment manifest file ,where we used ***envfrom*** and used ***secretRef*** to refer the secret we have created.
 
 ## Part 3
-In this part will give the key-value refernce vales as a enviroment that we have mentioned in While create the secret.
-Update the existing mysql  deployment to use specific key-value from Secret.
+In this part will give the key-value refernce values as an enviroment variables that we have mentioned While creating  the secret.
+
 
 ```yaml
 apiVersion: apps/v1
@@ -391,8 +392,8 @@ empms-db-766846684d-5mw4k   1/1     Running      0
 ```
 What happened? .Does not got the desired output.There is small glitch in the above deployment manifest file.Try to find and resolved it .Then you will get the desired output.
 
-- Once we you will get the desired output .Repeat the same step to validate teh secret we had created are working inside the container or not.
-- First access the container then login into the  mysql with required credentails and execute the same commands that we have done in pervious parts.
+- Once we you will get the desired output .Repeat the same step to validate the secret we had created are working inside the container or not.
+- First access the container then login into the  mysql with required credentails and execute the same commands that we have done in previous parts.
 
 ## Cleanup
 
