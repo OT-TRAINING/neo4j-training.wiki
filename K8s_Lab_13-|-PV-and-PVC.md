@@ -46,7 +46,7 @@ $ kubectl apply -f pv.yml
 $ kubectl get pv
 NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY     STATUS          CLAIM      STORAGECLASS  REASON   AGE
 aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws-pvc   gp2                 5m2s
-
+```
 
 ### Create a PVC with 10 GB size.
 
