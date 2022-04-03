@@ -17,11 +17,7 @@ In this lab, we are going to understand the concept of Provisioning of PV static
 
 - Pre-requisite : 
 
-We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod.
-```bash
-aws ec2 create-volume --volume-type gp2 --size 10 --availability-zone us-east-1a
-```
-## Ask your Trainer to share the Volume ID's for respective teams
+## We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod. Ask your Trainer to share the Volume ID's for respective teams
 
 Create manifest file with pv.yml, and replace team-name with your respective team names
 
