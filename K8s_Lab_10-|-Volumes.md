@@ -12,7 +12,7 @@ In this lab, we are going to understand the concept of Volumes.
 * Kubectl
 
 ## Steps
-### Create a namespace
+## Create a namespace
 
 Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
 ```bash
