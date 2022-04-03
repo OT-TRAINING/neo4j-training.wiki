@@ -8,9 +8,31 @@ In this lab, we are going to understand the concept of ConfigMap:-
 - Update the existing attendance deployment to use specific key-value from ConfigMap.
 - Update attendance to mount all the properties as environment variables from ConfigMap.
 
+## Create a namespace
+
+Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
+```bash
+kubectl create namespace team1
+```
+```bash
+kubectl label namespaces team1 environment=dev managed-by=devops --overwrite=true
+```
+Check if the namespace is created:
+```bash
+kubectl describe ns team1
+```
+
+Now switch into the  namespace team1
+
+```
+kubectl config set-context $(kubectl config current-context) --namespace=team1
+```
+
+
 ## Pre-requisites
 
 - deploment of mysql application 
+
 
 ```yaml
 
@@ -70,7 +92,8 @@ Save the above manifest file as mysql_service.yaml and create the service  of my
 kubectl apply -f mysql_service.yaml
 ```
 
-### Create ConfigMap  for attendance application as property file 
+## Part 1
+Create ConfigMap  for attendance application as property file 
 
 ```yaml
 
@@ -106,7 +129,8 @@ NAME                  DATA
 property-file-config   6  
 ```
 
-## Create the deployment of attendace application and mount the above create configmap into it 
+Create the deployment of attendace application and mount the above created configmap into it 
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -152,7 +176,7 @@ Create the deployment of attendance application by executing the below command.
 kubectl apply -f  attendance_deploy.yaml
 ```
         
-### check the pod 
+check the pod 
 ```
 kubectl get pod 
 ```
@@ -163,7 +187,8 @@ empms-attendance-845f97565d-wql6g   1/1     Running   0
 empms-db-5478fb68b7-gv75r           1/1     Running   0 
 
 ```
-### Access the attendance pod and check the connectivity with mysql application .
+Access the attendance pod and check the connectivity with mysql application .
+
 Execute the following command to get into the attendance pod.
 ```
 kubectl exec -it empms-attendance-845f97565d-wql6g -- sh 
@@ -179,7 +204,8 @@ Output :
 {"database":"MySQL","message":"MySQL is running","status":"up"}/app # 
 
 ```
-### Now update the above create deployment with the below content where we mount all the properties as environment variables from ConfigMap
+## Part 2
+Now update the above create deployment with the below content where we mount all the properties as environment variables from ConfigMap
 
 ```yaml
 apiVersion: apps/v1
@@ -230,7 +256,7 @@ Create the attendance deployment again by executing the below command .
 kubectl apply -f  attendance_deploy.yaml
 ```
         
-### check the pod 
+check the pod 
 ```
 kubectl get pod 
 ```
@@ -241,13 +267,15 @@ empms-attendance-fd884cdb4-8fgmj    1/1     Running   0
 empms-db-5478fb68b7-gv75r           1/1     Running   0 
 
 ```
-### Access the attendance pod and check the connectivity with mysql application .
+Access the attendance pod and check the connectivity with mysql application .
+
 Execute the following command to get into the attendance pod.
 ```
 kubectl exec -it empms-attendance-fd884cdb4-8fgmj -- sh 
 
 ```
 Execute the below command inside the pod to check the connectivity with mysql
+
 ```
 curl localhost:8081/attendance/healthz
 ```
@@ -257,6 +285,7 @@ Output :
 {"database":"MySQL","message":"MySQL is running","status":"up"}/app # 
 
 ```
+## Part 3
 Now create the another configMap in which property  is written in key-pair 
 ```yaml
 apiVersion: v1
@@ -357,7 +386,7 @@ Update the  attendence_deploy.yaml with above content  and create the deployment
 ```
 kubectl apply -f attendance_deploy.yaml
 ```
-### Check the pods
+Check the pods
 Execute the below command.
 ```
 kubectl get pod
@@ -369,12 +398,12 @@ empms-attendance-7c7d85469b-xz72r   1/1     Running   0
 empms-db-5478fb68b7-gv75r           1/1     Running   0              
    
 ```
-## Now access attendence application pod 
+Now access attendence application pod 
 ```
 kubectl exec -it empms-attendance-7c7d85469b-xz72r  -- sh 
 ```
 
-## Curl mysql application to check the connection by execute below command 
+ Curl mysql application to check the connection by execute below command 
 ```
 curl localhost:8081/attendance/healthz
 ```
@@ -384,7 +413,7 @@ Output:
 {"database":"MySQL","message":"MySQL is running","status":"up"}/app # 
 
 ```
-## You can go to the configmap mounted directory and list all key-pair of configmap .
+ You can go to the configmap mounted directory and list all key-pair of configmap .
 ```
 cd /config
 ls -l
@@ -415,5 +444,10 @@ Delete the deployment by following command
 ```
 kubectl delete -f attendence_deploy.yaml
 ```
+Switch from the current namespaces to any other and delete the namespace which we have created above team1
+```
+kubectl config set-context $(kubectl config current-context) --namespace=default
 
+kubectl delete ns team1
+```
 

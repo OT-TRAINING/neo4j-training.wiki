@@ -31,7 +31,8 @@ Now switch into the  namespace team1
 ```
 kubectl config set-context $(kubectl config current-context) --namespace=team1
 ```
-### Create a deployment of nginx and add sidecar shipper to read its logs  using emptyDir{} volume.
+## Part 1
+ Create a deployment of nginx and add sidecar shipper to read its logs  using emptyDir{} volume.
 
 ```yaml
 apiVersion: apps/v1
@@ -54,12 +55,14 @@ spec:
           volumeMounts:
             - name: shared-logs
               mountPath: /var/log/nginx
+              readOnly: true
         - name: sidecar-container
           image: busybox
           command: ["sh","-c","while true; do cat /var/log/nginx/access.log; sleep 30; done"]
           volumeMounts:
             - name: shared-logs
               mountPath: /var/log/nginx
+              readOnly: true
       volumes:
         - name: shared-logs
           emptyDir: {}
@@ -71,7 +74,20 @@ Now create the nginx deployment by following command
 ```
 kubectl apply  -f  nginx-sidecar-deployment.yaml
 ```
-### Create the NodePort service for nginx.
+Execute following command to list  pod
+```
+kubectl get pods
+```
+Output :
+```
+NAME                            READY   STATUS    RESTARTS 
+nginx-sidecar-8569fbc68-wh66f   2/2     Running     0
+
+```
+As you can see container is in running state if your container is not coming in running state because there is trick in the above manifest which you have find first  and then resolved it .Then create the deployment again.
+
+Create the LoadBalancer service for nginx.
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -85,7 +101,7 @@ spec:
     protocol: TCP
   selector:
     app: nginx
-  type: NodePort
+  type: LoadBalancer
 ```
 Save the above manifest as nginx-service.yaml 
 
@@ -93,30 +109,22 @@ Now create the nginx service by following command
 ```
 kubectl apply  -f nginx-service.yaml 
 ```
-Execute following command to list all pods
-```
-kubectl get pods
-```
-Output :
-```
-NAME                            READY   STATUS    RESTARTS 
-nginx-sidecar-8569fbc68-wh66f   2/2     Running     0
 
-```
 Execute following command to list nginx service
 ```
 kubectl get svc
 ```
 Output
 ```
-NAME            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        
-kubernetes      ClusterIP   10.100.0.1       <none>        443/TCP      
-nginx-sidecar   NodePort    10.100.177.124   <none>        80:30766/TCP
+NAME            TYPE         CLUSTER-IP          EXTERNAL-IP                                    PORT(S)        
+kubernetes      ClusterIP    10.100.0.1   <none>                                   443/TCP      
+nginx-sidecar   LoadBalancer 10.100.167.163   abafc539e6cc5467994df0f245d68588-1383759365.us-east-1.elb.amazonaws.com   80:32495/TCP
 
 ```
-Now hit ***nodeip:node_port**  on browser .It will generate the logs.If you see the above output node_port is 30766 .
+Now copy the loadbalancer EXTERNAL-IP of nginx-sidecar from above output for e.g abafc539e6cc5467994df0f245d68588-1383759365.us-east-1.elb.amazonaws.com:80 and paste it on browser .It will generate the logs .It will take 5-6 min to load the result.keep refreshing it .
 
-### Now use the sidecar  shipper to read the logs 
+Now use the sidecar  shipper to read the logs 
+
 Execute the below command
 ```
 kubectl logs  nginx-sidecar-8569fbc68-wh66f -c sidecar-container
@@ -128,7 +136,10 @@ Output:
 172.31.0.84 - - [31/Mar/2022:22:24:28 +0000] "GET / HTTP/1.1" 200 615 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Safari/537.36" "-"
 "
 ```
-### Create a mysql  deployment to mount /var/log location from host system to the container.
+
+## Part 2
+ Create a mysql  deployment to mount /var/log location from host system to the container.
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -180,7 +191,7 @@ NAME                        READY   STATUS    RESTARTS
 empms-db-846584554d-6k6kp   1/1     Running      0          
 
 ```
-### Now verify that we are able to see the data of node from container
+Now verify that we are able to see the data of node from container
 Access the mysql pod by execute the following command
 ```
 kubectl exec -it empms-db-846584554d-6k6kp -- sh 
@@ -203,3 +214,21 @@ audit		  btmp		  cloud-init.log	 dmesg	     grubby_prune_debug  maillog  secure 
 
 ```
 It will show the all the files of host /var/log/ inside the container at mounted directory i.e /var/log/mysql-data .
+## Cleanup
+
+
+Delete  the service by following command
+```
+kubectl delete -f  nginx-service.yaml 
+```
+Delete the deployment by following command
+```
+kubectl delete -f nginx-sidecar-deployment.yaml -f mysql-deployment.yaml
+```
+
+Switch from the current namespaces to any other and delete the namespace which we have created above team1
+```
+kubectl config set-context $(kubectl config current-context) --namespace=default
+
+kubectl delete ns team1
+```
