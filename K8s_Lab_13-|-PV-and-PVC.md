@@ -306,5 +306,5 @@ $ kubectl delete pvc mysql-volume-<team-name>
 ```
 
 ## Note :
-**When the PersistentVolumeClaim is deleted, the PersistentVolume still exists and the volume is considered "released". But it is not yet available for another claim because the previous claimant's data remains on the volume. To check more check this [reclaimPolicy](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)**
+**When the PersistentVolumeClaim is deleted, the PersistentVolume still exists and the volume is considered "released". But it is not yet available for another claim because the previous claimant's data remains on the volume. To know more check the [reclaimPolicy](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)**
 
