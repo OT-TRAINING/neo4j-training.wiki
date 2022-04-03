@@ -28,6 +28,7 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 ## Plain text  into base64
 
 Create a secret for the environment variables of MySQL
+Encode root into base64
 ```
 echo -n "root" | base64 
 ```
@@ -35,6 +36,7 @@ Output:
 ```
 cm9vdA==
 ``````
+Encode password into base64
 ```
 echo -n "password" | base64
 
@@ -42,6 +44,8 @@ echo -n "password" | base64
 Output:
 ```
 cGFzc3dvcmQ=
+```
+Encode attendancedb  into base64
 ```
 echo -n "attendancedb" | base64
 
