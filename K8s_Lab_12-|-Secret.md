@@ -49,6 +49,7 @@ echo -n "attendancedb" | base64
 Output:
 ```
 YXR0ZW5kYW5jZWRi
+```
 ## Part 1
 Mysql deployment using sceret as a property file.
 
