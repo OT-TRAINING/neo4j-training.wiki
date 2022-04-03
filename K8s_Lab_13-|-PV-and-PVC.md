@@ -27,7 +27,7 @@ aws ec2 create-volume --volume-type gp2 --size 10 --availability-zone us-east-1a
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: aws-pv
+  name: aws-pv-<team-name>
 spec:
   accessModes:
   - ReadWriteOnce
@@ -44,8 +44,8 @@ spec:
 ```bash
 $ kubectl apply -f pv.yml
 $ kubectl get pv
-NAME     CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             STORAGECLASS   REASON   AGE
-aws-pv   10Gi       RWO            Retain           Available    default/aws-pvc   gp2                     5m2s
+NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY     STATUS          CLAIM      STORAGECLASS  REASON   AGE
+aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws-pvc   gp2                 5m2s
 
 
 ### Create a PVC with 10 GB size.
@@ -56,14 +56,14 @@ kind: PersistentVolumeClaim
 metadata:
   labels:
     app: mysql
-  name: aws-pvc
+  name: aws-pvc-<team-name>
 spec:
   accessModes:
   - ReadWriteOnce
   resources:
     requests:
       storage: 10Gi
-  volumeName: aws-pv
+  volumeName: aws-pv-<team-name>
   storageClassName: gp2
 ```
 
@@ -72,6 +72,153 @@ $ kubectl apply -f pvc.yml
 $ kubectl get pvc
 NAME      STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 aws-pvc   Bound    aws-pv   10Gi       RWO            gp2            5m34s
+```
+
+### Claim the volume in MySQL deployment.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: empms-db-pv
+  name: empms-db-pv-<team-name>
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: empms-db-pv
+  template:
+    metadata:
+      labels:
+        app: empms-db-pv
+    spec:
+      containers:
+      - image: opstree/empms-db:1.0
+        imagePullPolicy: Always
+        name: empms-db
+        ports:
+        - containerPort: 3306
+        env:
+        - name: MYSQL_DATABASE
+          value: attendancedb
+        volumeMounts:
+        - mountPath: /var/lib/mysql
+          name: db-storage
+      volumes:
+      - name: db-storage
+        persistentVolumeClaim:
+          claimName: aws-pvc-<team-name>
+```
+```bash
+$ kubectl apply -f sql-deploy.yml
+$ kubectl get po
+NAME                              READY   STATUS    RESTARTS   AGE
+empms-db-pv-hunt-bc658667f-wspcz  1/1     Running   0          7m13s
+```
+
+### Create some data inside the MySQL database.
+
+```bash
+$ kubectl exec -it empms-db-pv-hunt-bc658667f-wspcz bash
+
+$ cd /var/lib/mysql
+
+$ touch test-file
+root@empms-db-pv-hunt-bc658667f-wspcz:/var/lib/mysql# ls
+attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
+root@empms-db-pv-hunt-bc658667f-wspcz:/var/lib/mysql# 
+```
+
+### Delete the MySQL pod and check the data exists in new database pod or not.
+
+```bash
+$ kubectl delete po empms-db-pv-hunt-bc658667f-wspcz
+
+$ kubectl get po
+NAME                          READY   STATUS    RESTARTS   AGE
+empms-db-pv-hunt-bc658667f-j8w2l   1/1     Running   0          8s
+
+$ kubectl exec -it empms-db-pv-hunt-bc658667f-j8w2l bash
+
+$ cd /var/lib/mysql
+root@empms-db-pv-hunt-bc658667f-j8w2l:/var/lib/mysql# ls
+attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
+```
+
+### Clean up resources
+
+```bash
+$ kubectl delete -f sql-deploy.yml
+
+$ kubectl delete pvc aws-pvc-<team-name>
+
+$ kubectl delete pv aws-pv-<team-name>
+
+```
+
+## Dynamic Provisioning
+
+Dynamic volume provisioning allows storage volumes to be created on-demand. Without dynamic provisioning, cluster administrators have to manually make calls to their cloud or storage provider to create new storage volumes, and then create PersistentVolume objects to represent them in K8s. The dynamic provisioning feature eliminates the need for cluster administrators to pre-provision storage. Instead, it automatically provisions storage when it is requested by users.
+
+To enable dynamic provisioning, a cluster administrator needs to pre-create one or more StorageClass objects for users. 
+
+- Create StorageClass 
+- Create a pvc claim with 5 GB size.
+- Claim the volume in MySQL deployment.
+- Create some data inside the MySQL database.
+- Delete the MySQL pod and check the data exists in new database pod or not.
+
+
+
+### Create StorageClass 
+
+```yaml
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: standard-<team-name>
+provisioner: kubernetes.io/aws-ebs
+parameters:
+  type: gp2
+reclaimPolicy: Retain
+mountOptions:
+  - debug
+volumeBindingMode: Immediate
+```
+
+```bash
+$ kubectl apply -f sc-<team-name>.yml
+
+$ kubectl get sc
+
+NAME            PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard-hunt   kubernetes.io/aws-ebs   Retain          Immediate              false                  12s
+```
+
+
+### Create a pvc claim with 5 GB size.
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-volume-<team-name>
+spec:
+  storageClassName: standard-<team-name>
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+```
+
+```bash
+$ kubectl apply -f pvc-<team-name>.yml
+
+$ kubectl get pvc
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS    AGE
+mysql-volume-hunt   Bound    pvc-9e64d560-4c4f-4cd3-bc91-b19d4c1592b6   5Gi        RWO            standard-hunt   35s
 ```
 
 ### Claim the volume in MySQL deployment.
@@ -108,41 +255,44 @@ spec:
       volumes:
       - name: db-storage
         persistentVolumeClaim:
-          claimName: aws-pvc
+          claimName: mysql-volume-<team-name>
 ```
+
 ```bash
 $ kubectl apply -f sql-deploy.yml
-$ kubectl get po
-NAME                        READY   STATUS    RESTARTS   AGE
-empms-db-pv-bc658667f-wspcz  1/1     Running   0          7m13s
+
+$ kubectl get po 
+NAME                           READY   STATUS    RESTARTS   AGE
+empms-db-pv-6f6487796c-djzjh   1/1     Running   0          58s
 ```
 
 ### Create some data inside the MySQL database.
 
 ```bash
-$ kubectl exec -it empms-db-pv-bc658667f-wspcz bash
+$ kubectl exec -it empms-db-pv-6f6487796c-djzjh bash
 
 $ cd /var/lib/mysql
 
 $ touch test-file
-root@empms-db-pv-bc658667f-wspcz:/var/lib/mysql# ls
+root@empms-db-pv-6f6487796c-djzjh:/var/lib/mysql# ls
 attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
-root@empms-db-pv-bc658667f-wspcz:/var/lib/mysql# 
+root@empms-db-pv-6f6487796c-djzjh:/var/lib/mysql# 
+
 ```
 
 ### Delete the MySQL pod and check the data exists in new database pod or not.
 
 ```bash
-$ kubectl delete po empms-db-pv-bc658667f-wspcz
+$ kubectl delete po empms-db-pv-6f6487796c-djzjh
 
 $ kubectl get po
-NAME                          READY   STATUS    RESTARTS   AGE
-empms-db-pv-bc658667f-j8w2l   1/1     Running   0          8s
+NAME                           READY   STATUS    RESTARTS   AGE
+empms-db-pv-6f6487796c-fkk8c   1/1     Running   0          13s
 
-$ kubectl exec -it empms-db-pv-bc658667f-j8w2l bash
+$ kubectl exec -it empms-db-pv-6f6487796c-fkk8c bash
 
 $ cd /var/lib/mysql
-root@empms-db-pv-bc658667f-j8w2l:/var/lib/mysql# ls
+$ root@empms-db-pv-6f6487796c-fkk8c:/var/lib/mysql# ls
 attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
 ```
 
@@ -151,14 +301,6 @@ attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  per
 ```bash
 $ kubectl delete -f sql-deploy.yml
 
-$ kubectl delete pvc aws-pvc
-
-$ kubectl delete pv aws-pv
-
+$ kubectl delete pvc mysql-volume-<team-name>
 ```
-
-## Dynamic Provisioning
-
-
-
 
