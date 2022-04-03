@@ -12,6 +12,25 @@ In this lab, we are going to understand the concept of Volumes.
 * Kubectl
 
 ## Steps
+### Create a namespace
+
+Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
+```bash
+kubectl create namespace team1
+```
+```bash
+kubectl label namespaces team1 environment=dev managed-by=devops --overwrite=true
+```
+Check if the namespace is created:
+```bash
+kubectl describe ns team1
+```
+
+Now switch into the  namespace team1
+
+```
+kubectl config set-context $(kubectl config current-context) --namespace=team1
+```
 ### Create a deployment of nginx and add sidecar shipper to read its logs  using emptyDir{} volume.
 
 ```yaml
@@ -76,7 +95,7 @@ kubectl apply  -f nginx-service.yaml
 ```
 Execute following command to list all pods
 ```
-kubcectl get pods
+kubectl get pods
 ```
 Output :
 ```
@@ -95,7 +114,7 @@ kubernetes      ClusterIP   10.100.0.1       <none>        443/TCP
 nginx-sidecar   NodePort    10.100.177.124   <none>        80:30766/TCP
 
 ```
-Now hit ***nodeip:30766***  on browser .It will generate the logs  .
+Now hit ***nodeip:node_port**  on browser .It will generate the logs.If you see the above output node_port is 30766 .
 
 ### Now use the sidecar  shipper to read the logs 
 Execute the below command
