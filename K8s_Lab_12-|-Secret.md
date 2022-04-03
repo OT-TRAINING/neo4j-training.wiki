@@ -5,7 +5,7 @@ In this lab, we are going to understand the concept of Secrets:-
 - Deploy the MySQL db inside Kubernetes cluster.
 - MySQL setup should be using the secret for username and password.
 
-### Create a namespace
+## Create a namespace
 
 Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
 ```bash
@@ -25,7 +25,9 @@ Now switch into the  namespace team1
 kubectl config set-context $(kubectl config current-context) --namespace=team1
 ```
 
-## Create a secret for the environment variables of MySQL
+## Plain text  into base64
+
+Create a secret for the environment variables of MySQL
 ```echo -n "root" | base64 
 ```
 Output:
