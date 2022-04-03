@@ -23,6 +23,8 @@ aws ec2 create-volume --volume-type gp2 --size 10 --availability-zone us-east-1a
 ```
 ## Ask your Trainer to share the Volume ID's for respective teams
 
+Create manifest file with pv.yml, and replace team-name with your respective team names
+
 ```yaml
 apiVersion: v1
 kind: PersistentVolume
@@ -50,6 +52,8 @@ aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws
 
 ### Create a PVC with 10 GB size.
 
+Create manifest file with pvc.yml, and replace team-name with your respective team names
+
 ```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -75,6 +79,8 @@ aws-pvc   Bound    aws-pv   10Gi       RWO            gp2            5m34s
 ```
 
 ### Claim the volume in MySQL deployment.
+
+Create manifest file with sql-deploy.yml, and replace team-name with your respective team names
 
 ```yaml
 apiVersion: apps/v1
@@ -173,6 +179,8 @@ To enable dynamic provisioning, a cluster administrator needs to pre-create one 
 
 ### Create StorageClass 
 
+Create storageclass object sc-team-name.yml, and change team-name with your respective team names
+
 ```yaml
 kind: StorageClass
 apiVersion: storage.k8s.io/v1
@@ -199,6 +207,8 @@ standard-hunt   kubernetes.io/aws-ebs   Retain          Immediate              f
 
 ### Create a pvc claim with 5 GB size.
 
+Create storageclass object pvc-team-name.yml, and change team-name with your respective team names
+
 ```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -223,13 +233,16 @@ mysql-volume-hunt   Bound    pvc-9e64d560-4c4f-4cd3-bc91-b19d4c1592b6   5Gi     
 
 ### Claim the volume in MySQL deployment.
 
+Update manifest file sql-deploy.yml, and replace team-name with your respective team names
+
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: empms-db-pv
-  name: empms-db-pv
+    app: empms-db-pv-<team-name>
+  name: empms-db-pv-<team-name>
 spec:
   replicas: 1
   selector:
@@ -262,38 +275,41 @@ spec:
 $ kubectl apply -f sql-deploy.yml
 
 $ kubectl get po 
-NAME                           READY   STATUS    RESTARTS   AGE
-empms-db-pv-6f6487796c-djzjh   1/1     Running   0          58s
+NAME                                READY   STATUS    RESTARTS   AGE
+empms-db-pv-hunt-6f6487796c-zknqd   1/1     Running   0          80s
 ```
 
 ### Create some data inside the MySQL database.
 
 ```bash
-$ kubectl exec -it empms-db-pv-6f6487796c-djzjh bash
+$ kubectl exec -it empms-db-pv-hunt-6f6487796c-zknqd bash
 
 $ cd /var/lib/mysql
 
-$ touch test-file
-root@empms-db-pv-6f6487796c-djzjh:/var/lib/mysql# ls
+root@empms-db-pv-hunt-6f6487796c-zknqd:/var/lib/mysql# touch test-file
+root@empms-db-pv-hunt-6f6487796c-zknqd:/var/lib/mysql# ls
 attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
-root@empms-db-pv-6f6487796c-djzjh:/var/lib/mysql# 
+root@empms-db-pv-hunt-6f6487796c-zknqd:/var/lib/mysql# 
 
 ```
 
 ### Delete the MySQL pod and check the data exists in new database pod or not.
 
 ```bash
-$ kubectl delete po empms-db-pv-6f6487796c-djzjh
+$ kubectl delete po empms-db-pv-hunt-6f6487796c-zknqd
 
 $ kubectl get po
-NAME                           READY   STATUS    RESTARTS   AGE
-empms-db-pv-6f6487796c-fkk8c   1/1     Running   0          13s
+NAME                                READY   STATUS    RESTARTS   AGE
+empms-db-pv-hunt-6f6487796c-z45ks   1/1     Running   0          5s
 
-$ kubectl exec -it empms-db-pv-6f6487796c-fkk8c bash
+$ kubectl exec -it empms-db-pv-hunt-6f6487796c-z45ks bash
 
 $ cd /var/lib/mysql
-$ root@empms-db-pv-6f6487796c-fkk8c:/var/lib/mysql# ls
+$ root@empms-db-pv-hunt-6f6487796c-z45ks:/var/lib/mysql# ls
 attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  performance_schema  test-file
+root@empms-db-pv-hunt-6f6487796c-z45ks:/var/lib/mysql# 
+
+
 ```
 
 ### Clean up resources
