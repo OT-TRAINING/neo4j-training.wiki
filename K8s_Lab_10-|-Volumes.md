@@ -8,11 +8,12 @@ In this lab, we are going to understand the concept of Volumes.
 - Create a deployment to mount /var/log location from host system to the container.
 - Verify that we are able to see the data of node from container.
 
-### Prerequisites 
+## Prerequisites 
 * Kubectl
 
 ## Steps
-## Create a namespace
+
+### Create a namespace
 
 Create a namespace with your team name and provide these labels, environment=dev, managed-by=devops running the following command:
 ```bash
@@ -31,7 +32,7 @@ Now switch into the  namespace team1
 ```
 kubectl config set-context $(kubectl config current-context) --namespace=team1
 ```
-## Part 1
+### Part 1
  Create a deployment of nginx and add sidecar shipper to read its logs  using emptyDir{} volume.
 
 ```yaml
@@ -137,7 +138,7 @@ Output:
 "
 ```
 
-## Part 2
+### Part 2
  Create a mysql  deployment to mount /var/log location from host system to the container.
 
 ```yaml
@@ -214,7 +215,7 @@ audit		  btmp		  cloud-init.log	 dmesg	     grubby_prune_debug  maillog  secure 
 
 ```
 It will show the all the files of host /var/log/ inside the container at mounted directory i.e /var/log/mysql-data .
-## Cleanup
+### Cleanup
 
 
 Delete  the service by following command
