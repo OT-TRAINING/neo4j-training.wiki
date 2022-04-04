@@ -38,7 +38,7 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 - Delete the MySQL pod and check the data exists in new database pod or not.
 
 
-### Create a PV with 10 GB size.
+### Create a PV with 5 GB size.
 
 - Pre-requisite : 
 
