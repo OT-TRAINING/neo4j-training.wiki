@@ -390,7 +390,6 @@ NAME                        READY   STATUS    RESTARTS
 empms-db-766846684d-5mw4k   1/1     Running      0         
 
 ```
-What happened? Doesn't got the desired output.There is small glitch in the above deployment manifest .Try to find and resolved it .Then you will get the desired output.
 
 - Once we you will get the desired output .Repeat the same step to validate the secret we had created are working inside the container or not.
 - First access the container then login into the  mysql with required credentails and execute the same commands that we have done in previous parts.

@@ -85,7 +85,6 @@ NAME                            READY   STATUS    RESTARTS
 nginx-sidecar-8569fbc68-wh66f   2/2     Running     0
 
 ```
-As you can see container is in running state if your container is not coming in running state because there is trick in the above manifest which you have find first  and then resolved it .Then create the deployment again.
 
 Create the LoadBalancer service for nginx.
 
