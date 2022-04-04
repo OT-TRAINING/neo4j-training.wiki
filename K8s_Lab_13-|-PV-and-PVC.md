@@ -58,7 +58,7 @@ spec:
     fsType: ext4
     volumeID: <Vol-ID>
   capacity:
-    storage: 10Gi
+    storage: 5Gi
   persistentVolumeReclaimPolicy: Retain
   storageClassName: gp2
 
@@ -87,7 +87,7 @@ spec:
   - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 5Gi
   volumeName: aws-pv-<team-name>
   storageClassName: gp2
 ```
@@ -124,8 +124,6 @@ spec:
       - image: opstree/empms-db:1.0
         imagePullPolicy: Always
         name: empms-db
-      nodeSelector:
-        failure-domain.beta.kubernetes.io/zone: us-west-2c
         ports:
         - containerPort: 3306
         env:
@@ -138,6 +136,8 @@ spec:
       - name: db-storage
         persistentVolumeClaim:
           claimName: aws-pvc-<team-name>
+      nodeSelector:
+        zone: "us-west-2c"
 ```
 ```bash
 $ kubectl apply -f sql-deploy.yml
