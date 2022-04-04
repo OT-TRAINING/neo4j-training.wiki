@@ -124,6 +124,8 @@ spec:
       - image: opstree/empms-db:1.0
         imagePullPolicy: Always
         name: empms-db
+      nodeSelector:
+        failure-domain.beta.kubernetes.io/zone: us-west-2c
         ports:
         - containerPort: 3306
         env:
