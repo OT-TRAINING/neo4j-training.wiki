@@ -42,8 +42,16 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 
 - Pre-requisite : 
 
-## We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod. Ask your Trainer to share the Volume ID's for respective teams
+### We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod. Ask your Trainer to share the Volume ID's for respective teams
 
+```bash
+- Volume ID's for respective teams : 
+* vol-0528d0343c71bd195  Team 1
+* vol-04919c163831c4b1e  Team 2
+* vol-0d0f7be6e36394c66  Team 3
+* vol-0dab89e992595e231  Team 4
+* vol-065d3efc1cb6772ee  Team 5
+```
 Create manifest file with pv.yml, and replace team-name with your respective team names
 
 ```yaml
