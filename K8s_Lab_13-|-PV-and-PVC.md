@@ -189,11 +189,12 @@ attendancedb  auto.cnf	ib_logfile0  ib_logfile1  ibdata1  lost+found  mysql  per
 ### Clean up resources
 
 ```bash
-$ kubectl delete -f sql-deploy.yml
+
+$ kubectl delete pv aws-pv-<team-name>
 
 $ kubectl delete pvc aws-pvc-<team-name>
 
-$ kubectl delete pv aws-pv-<team-name>
+$ kubectl delete -f sql-deploy.yml
 
 ```
 
@@ -349,9 +350,13 @@ root@empms-db-pv-hunt-6f6487796c-z45ks:/var/lib/mysql#
 ### Clean up resources
 
 ```bash
-$ kubectl delete -f sql-deploy.yml
 
 $ kubectl delete pvc mysql-volume-<team-name>
+
+$ kubectl delete -f sql-deploy.yml
+
+- Switch to default branch, and delete your respective team namespaces
+$ kubectl delete ns <team-name>
 
 ```
 
