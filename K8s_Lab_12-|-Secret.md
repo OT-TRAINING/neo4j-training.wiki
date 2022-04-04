@@ -113,6 +113,9 @@ spec:
       - image: opstree/empms-db:1.0
         imagePullPolicy: Always
         name: empms-db 
+        env:
+        - name: MYSQL_DATABASE
+          value: attendancedb
         ports:
         - containerPort: 3306
         volumeMounts:
