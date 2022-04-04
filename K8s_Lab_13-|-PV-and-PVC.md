@@ -38,49 +38,7 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 - Delete the MySQL pod and check the data exists in new database pod or not.
 
 
-### Create a PV with 5 GB size.
-
-- Pre-requisite : 
-
-### We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod. Ask your Trainer to share the Volume ID's for respective teams
-
-```bash
-- Volume IDs for respective teams : 
-
-* vol-0528d0343c71bd195  Team 1
-* vol-04919c163831c4b1e  Team 2
-* vol-0d0f7be6e36394c66  Team 3
-* vol-0dab89e992595e231  Team 4
-* vol-065d3efc1cb6772ee  Team 5
-```
-Create manifest file with pv.yml, and replace team-name with your respective team names
-
-```yaml
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: aws-pv-<team-name>
-spec:
-  accessModes:
-  - ReadWriteOnce
-  awsElasticBlockStore:
-    fsType: ext4
-    volumeID: <Vol-ID>
-  capacity:
-    storage: 5Gi
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: gp2
-
-```
-
-```bash
-$ kubectl apply -f pv.yml
-$ kubectl get pv
-NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY     STATUS          CLAIM      STORAGECLASS  REASON   AGE
-aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws-pvc   gp2                 5m2s
-```
-
-### Create a PVC with 10 GB size.
+### Create a PVC with 5 GB size.
 
 Create manifest file with pvc.yml, and replace team-name with your respective team names
 
@@ -106,6 +64,50 @@ $ kubectl apply -f pvc.yml
 $ kubectl get pvc
 NAME      STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 aws-pvc   Bound    aws-pv   10Gi       RWO            gp2            5m34s
+```
+
+
+### Create a PV with 5 GB size.
+
+- Pre-requisite : 
+
+### We need to create ebs-volume before hand if we have to use it as PV and Claim for our pod. Ask your Trainer to share the Volume ID's for respective teams
+
+```bash
+- Volume IDs for respective teams : 
+
+* vol-0528d0343c71bd195  Team 1
+* vol-04919c163831c4b1e  Team 2
+* vol-0d0f7be6e36394c66  Team 3
+* vol-0dab89e992595e231  Team 4
+* vol-065d3efc1cb6772ee  Team 5
+```
+
+Create manifest file with pv.yml, and replace team-name with your respective team names
+
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: aws-pv-<team-name>
+spec:
+  accessModes:
+  - ReadWriteOnce
+  awsElasticBlockStore:
+    fsType: ext4
+    volumeID: <Vol-ID>
+  capacity:
+    storage: 5Gi
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: gp2
+
+```
+
+```bash
+$ kubectl apply -f pv.yml
+$ kubectl get pv
+NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY     STATUS          CLAIM      STORAGECLASS  REASON   AGE
+aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws-pvc   gp2                 5m2s
 ```
 
 ### Claim the volume in MySQL deployment.
