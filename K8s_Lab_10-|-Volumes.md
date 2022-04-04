@@ -117,8 +117,8 @@ kubectl get svc
 Output
 ```
 NAME            TYPE         CLUSTER-IP          EXTERNAL-IP                                    PORT(S)        
-kubernetes      ClusterIP    10.100.0.1   <none>                                   443/TCP      
-nginx-sidecar   LoadBalancer 10.100.167.163   abafc539e6cc5467994df0f245d68588-1383759365.us-east-1.elb.amazonaws.com   80:32495/TCP
+kubernetes      ClusterIP    10.100.0.1          <none>                                       443/TCP      
+nginx-sidecar   LoadBalancer 10.100.167.163   abafc539e6cc5467994df0f245d68588-1383759365.us-east-1.elb.amazonaws.com                     80:32495/TCP
 
 ```
 Now copy the loadbalancer EXTERNAL-IP of nginx-sidecar from above output for e.g abafc539e6cc5467994df0f245d68588-1383759365.us-east-1.elb.amazonaws.com:80 and paste it on browser .It will generate the logs .It will take 5-6 min to load the result.keep refreshing it .

@@ -230,7 +230,7 @@ spec:
         imagePullPolicy: Always
         envFrom:
           - configMapRef:
-              name: property-file-config                
+              name: property-file-Config                
       containers:
       - image: opstree/empms-attendance:2.0
         imagePullPolicy: Always
