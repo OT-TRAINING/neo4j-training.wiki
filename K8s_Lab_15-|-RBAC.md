@@ -50,7 +50,7 @@ kubectl config set-context $(kubectl config current-context) --namespace=team1
 ## Allow a user to list and describe pod in your namespace
 
 ```
-kubectl --context=user1 get pods
+kubectl --context=user1-context get pods
 ```
 Output will be like:
 ```
@@ -90,7 +90,7 @@ kubectl apply -f user1_readonly_role_rolebinding.yaml
 ```
 Now check the access of the user1 by following command
 ```
-kubectl --context=user1 get pods
+kubectl --context=user1-context get pods
 ```
 Output will be like
 ```
@@ -100,7 +100,7 @@ No resources found in team1 namespace.
 ##  Allow a user to list, describe, create & delete pods in any namespace.
 
 ```
-kubectl --context=user1 get pods -A
+kubectl --context=user1-context get pods -A
 ```
 Output will be like:
 ```
@@ -139,7 +139,7 @@ kubectl apply -f user1_readonly_clusterrole_clusterrolebinding.yaml
 ```
 Now check the access of the user1 by following command
 ```
-kubectl --context=user1 get pods -A
+kubectl --context=user1-context get pods -A
 ```
 
 ##  Allow dev group to only list and describe pod in team1 namespace.
@@ -148,7 +148,7 @@ kubectl --context=user1 get pods -A
 Make sure from your mentor that your first user in dev group 
 ```
 ```
-kubectl --context=user1 get pods
+kubectl --context=user1-context get pods
 ```
 Output will be like:
 ```
@@ -189,7 +189,7 @@ kubectl apply -f dev_access_role_rolebinding.yaml
 ```
 Now check the access of the user1 by following command
 ```
-kubectl --context=user1 get pods -A
+kubectl --context=user1-context get pods -A
 ```
 
 ##  Allow devops group to list, describe, create & delete pods in any namespace.
@@ -198,7 +198,7 @@ Make sure from your mentor that your second user in devops group
 ```
 
 ```
-kubectl --context=user2 get pods
+kubectl --context=user2-context get pods
 ```
 Output will be like:
 ```
@@ -237,7 +237,7 @@ kubectl apply -f devops_access_role_rolebinding.yaml
 ```
 Now check the access of the user2 by following command
 ```
-kubectl --context=user2 get pods -A
+kubectl --context=user2-context get pods -A
 ```
 
 
