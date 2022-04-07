@@ -86,7 +86,7 @@ Save above manifest as user1_readonly_role_rolebinding.yaml
 
 Now create the role and rolebinding by following command
 ```
-kubectl apply -f user1_readonly_role_rolebinding.yaml
+kubectl apply -f user1_readonly_role_rolebinding.yaml -n team1
 ```
 Now check the access of the user1 by following command
 ```
