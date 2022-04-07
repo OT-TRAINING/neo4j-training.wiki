@@ -1,4 +1,4 @@
-# K8s_Lab_1$ | PV and PVC Dynamic
+# K8s_Lab_14 | PV and PVC Dynamic
 
 ## Problem Statement
 
