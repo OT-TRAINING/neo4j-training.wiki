@@ -127,7 +127,7 @@ subjects:
   name: user1
   apiGroup: ""
 roleRef:
-  kind: Role
+  kind: ClusterRole
   name: read-only
   apiGroup: ""
 ```
