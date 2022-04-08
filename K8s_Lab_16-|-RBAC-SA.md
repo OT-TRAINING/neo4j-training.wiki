@@ -195,7 +195,7 @@ function _generateTokenCreds() {
     TOKEN=`kubectl exec ${POD_NAME} -n ${NAMESPACE} -- sh -c "cat /var/run/secrets/kubernetes.io/serviceaccount/token"`
 
     kubectl config set-credentials ${SA_USER} --token=$TOKEN
-    kubectl config set-context ${SA_USER}-context --cluster=minikube --namespace=${NAMESPACE} --user=${SA_USER}
+    kubectl config set-context ${SA_USER}-context --cluster=arn:aws:eks:us-west-2:702037529261:cluster/eks-demo --namespace=${NAMESPACE} --user=${SA_USER}
 }
 
 ```
