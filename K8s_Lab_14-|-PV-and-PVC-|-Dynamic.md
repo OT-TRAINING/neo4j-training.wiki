@@ -95,7 +95,7 @@ $ kubectl apply -f pvc-<team-name>.yml
 
 $ kubectl get pvc
 NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS    AGE
-mysql-volume-hunt   Bound    pvc-9e64d560-4c4f-4cd3-bc91-b19d4c1592b6   5Gi        RWO            standard-hunt   35s
+mysql-volume-team1   Pending                                      standard-team1 10sRWO            standard-hunt   35s
 ```
 
 ### Claim the volume in MySQL deployment.
@@ -121,7 +121,7 @@ spec:
         app: empms-db-pv
     spec:
       containers:
-      - image: opstree/empms-db:1.0
+      - image: opstree/empms-db:1.1
         imagePullPolicy: Always
         name: empms-db
         ports:
@@ -135,7 +135,7 @@ spec:
       volumes:
       - name: db-storage
         persistentVolumeClaim:
-          claimName: mysql-volume-<team-name>
+          claimName: myql-volume-<team-name>
 ```
 
 ```bash
