@@ -158,7 +158,7 @@ spec:
         - mountPath: /var/lib/mysql
           name: shared-logs
       volumes:
-        - name: sharedlogs
+        - name: shared-logs
           emptyDir: {}  
         - name: db-storage
           persistentVolumeClaim:
