@@ -75,7 +75,7 @@ metadata:
   name: read-only
 rules:
 - apiGroups: ["", "extensions", "apps"]
-  resources: ["deployments", "replicasets", "pods"]
+  resources: ["deployments", "replicasets"]
   verbs: ["get", "list", "watch" ]
 ---
 kind: RoleBinding
@@ -127,7 +127,7 @@ Now, we will create the clusterRole and clusterRoleBinding for the team1 to get 
 kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: read-only
+  name: read-write
 rules:
 - apiGroups: ["", "extensions", "apps"]
   resources: ["pods"]
@@ -136,14 +136,14 @@ rules:
 kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: team1-read-only-binding
+  name: team1-read-write-binding
 subjects:
 - kind: User
   name: team1
   apiGroup: ""
 roleRef:
   kind: ClusterRole
-  name: read-only
+  name: read-write
   apiGroup: ""
 ```
 Save above manifest as team1_clusterRole_clusterRoleBinding.yaml
@@ -161,6 +161,7 @@ Delete the above created clusterRole and clusterRoleBinding by following command
 ```
 kubectl delete -f team1_clusterRole_clusterRoleBinding.yaml
 ```
+
 
 ## Cleanup
 
