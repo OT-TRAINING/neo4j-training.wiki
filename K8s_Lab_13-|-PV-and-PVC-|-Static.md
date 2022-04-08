@@ -109,7 +109,7 @@ spec:
 $ kubectl apply -f pv.yml
 $ kubectl get pv
 NAME           CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS        CLAIM                   STORAGECLASS   REASON   AGE
-aws-pv-team1   5Gi        RWO            Retain           Available                             gp2                     13s
+aws-pv-team1   5Gi        RWO            Retain            Bound                             gp2                     13s
 
 ```
 Now again check  the pvc status 
