@@ -185,7 +185,7 @@ Save above manifest as dev_access_role_rolebinding.yaml
 
 Now create the clusterrole and clusterrolebinding by following command
 ```
-kubectl apply -f dev_access_role_rolebinding.yaml
+kubectl apply -f dev_access_role_rolebinding.yaml -n team1
 ```
 Now check the access of the user1 by following command
 ```
@@ -233,7 +233,7 @@ Save above manifest as devops_access_role_rolebinding.yaml
 
 Now create the clusterrole and clusterrolebinding by following command
 ```
-kubectl apply -f devops_access_role_rolebinding.yaml
+kubectl apply -f devops_access_role_rolebinding.yaml -n team1
 ```
 Now check the access of the user2 by following command
 ```
