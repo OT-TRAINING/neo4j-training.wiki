@@ -207,7 +207,7 @@ Error from server (Forbidden): pods is forbidden: User "user2" cannot list resou
 Here for the user user2 doesn't have any role to get the pod
 Now, we will create the role and rolebinding for the group devops to get the pod
 ```
-kind: Role
+kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: read-only
@@ -216,7 +216,7 @@ rules:
   resources: ["pods"]
   verbs: ["get", "list", "watch" , "delete", "create"]
 ---
-kind: RoleBinding
+kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: devops-read-only-binding
@@ -225,7 +225,7 @@ subjects:
   name: devops
   apiGroup: ""
 roleRef:
-  kind: Role
+  kind: ClusterRole
   name: read-only
   apiGroup: ""
 ```
