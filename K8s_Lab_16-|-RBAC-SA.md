@@ -12,8 +12,7 @@ In this lab, we are going to explore the concept of RBAC in realm of User & Grou
 The instructions below walk you through deploying the RBAC. They describe how to:
 
  Create a namespace
- Create a SA and allow it to list and describe pod in team namespace.
- Create a SA and allow it to list, describe, create & delete pods in any namespace.
+ Create a SA and allow it to list, describe, create & delete pods in team namespace.
  Clean up all the created role and rolebinding.
 ```
 
@@ -35,7 +34,7 @@ Now switch into the  namespace team1
 ```
 kubectl config set-context $(kubectl config current-context) --namespace=team1
 ```
-##  Create a SA and allow it to list and describe pod in team namespace
+##  Create a SA and allow it to list, describe, create & delete pods in team namespace.
 
 Create a read and write role for the service account 
 ```
