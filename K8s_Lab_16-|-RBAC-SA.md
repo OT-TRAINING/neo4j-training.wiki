@@ -220,8 +220,8 @@ kubectl --context=debug-sa-context apply -f sa/pod.yaml
 ```
 Output will be like
 ```
-Error from server (Forbidden): error when creating "sa/pod.yaml": pods is forbidden: User "system:serviceaccount:demo:debug-sa" cannot create resource "pods" in API group "" in the namespace "demo"
-Error from server (Forbidden): error when creating "sa/pod.yaml": pods is forbidden: User "system:serviceaccount:demo:debug-sa" cannot create resource "pods" in API group "" in the namespace "demo"
+Error from server (Forbidden): error when creating "sa/pod.yaml": pods is forbidden: User "system:serviceaccount:team1:debug-sa" cannot create resource "pods" in API group "" in the namespace "team1"
+Error from server (Forbidden): error when creating "sa/pod.yaml": pods is forbidden: User "system:serviceaccount:team1:debug-sa" cannot create resource "pods" in API group "" in the namespace "team1"
          
 ```
 ```
@@ -259,10 +259,20 @@ Deleting the Pod
 ```
 kubectl --context=debug-sa-context delete -f sa/pod.yaml
 ```
+Output will be like
+```
+Error from server (Forbidden): error when deleting "sa/pod.yaml": pods "jenkins-busybox" is forbidden: User "system:serviceaccount:team1:debug-sa" cannot delete resource "pods" in API group "" in the namespace "team1"
+Error from server (Forbidden): error when deleting "sa/pod.yaml": pods "debug-busybox" is forbidden: User "system:serviceaccount:team1:debug-sa" cannot delete resource "pods" in API group "" in the namespace "team1"
+```
+
 ```
 kubectl --context=jenkins-sa-context delete -f sa/pod.yaml
 ```
-
+Output will be like
+```
+pod "jenkins-busybox" deleted
+pod "debug-busybox" deleted
+```
 
 ## Cleanup
 
