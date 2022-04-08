@@ -162,8 +162,7 @@ kubectl --context=team1-context run nginx --image=nginx
 ```
 Output will be like
 ```
-NAME    READY   STATUS    RESTARTS
-nginx   1/1     Running   0       
+pod/nginx created      
 ```
 Delete the pod which we have created above to check the delete access by following command
 ```
@@ -182,9 +181,7 @@ kubectl delete -f team1_clusterRole_clusterRoleBinding.yaml
 
 ## Cleanup
 
-Switch from the current namespaces to any other and delete the namespace which we have created above team1
+Delete the namespace which we have created above team1
 ```
-kubectl config set-context $(kubectl config current-context) --namespace=default
-
 kubectl delete ns team1
 ```
