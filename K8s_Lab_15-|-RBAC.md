@@ -156,6 +156,23 @@ Now check the access of the team1 by following command
 ```
 kubectl --context=team1-context get pods -A
 ```
+Create a nginx pod to check the write access by following command
+```
+kubectl --context=team1-context run nginx --image=nginx
+```
+Output will be like
+```
+NAME    READY   STATUS    RESTARTS
+nginx   1/1     Running   0       
+```
+Delete the pod which we have created above to check the delete access by following command
+```
+kubectl --context=team1-context delete pod nginx
+```
+Output will be like
+```
+pod "nginx" deleted
+```
 
 Delete the above created clusterRole and clusterRoleBinding by following command
 ```
