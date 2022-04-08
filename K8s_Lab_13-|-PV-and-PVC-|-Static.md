@@ -159,7 +159,7 @@ spec:
           name: shared-logs
       volumes:
       - name: shared-logs
-         emptyDir: {}  
+        emptyDir: {}  
       - name: db-storage
         persistentVolumeClaim:
           claimName: abs-pvc-<team-name>
