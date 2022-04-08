@@ -96,7 +96,11 @@ Output will be like
 ```
 No resources found in team1 namespace.
 ```
+Delete the above role and roleBinding by following command
+```
+kubectl delete -f user1_readonly_role_rolebinding.yaml -n team1
 
+```
 ##  Allow a user to list, describe, create & delete pods in any namespace.
 
 ```
@@ -140,6 +144,11 @@ kubectl apply -f user1_readonly_clusterrole_clusterrolebinding.yaml
 Now check the access of the user1 by following command
 ```
 kubectl --context=user1-context get pods -A
+```
+
+Delete the above created clusterRole and clusterRoleBinding by following command
+```
+kubectl delete -f user1_readonly_clusterrole_clusterrolebinding.yaml
 ```
 
 ##  Allow dev group to only list and describe pod in team1 namespace.
@@ -189,7 +198,12 @@ kubectl apply -f dev_access_role_rolebinding.yaml -n team1
 ```
 Now check the access of the user1 by following command
 ```
-kubectl --context=user1-context get pods -A
+kubectl --context=user1-context get pods 
+```
+
+Delete the above created role and roleBinding by following command
+```
+kubectl delete -f dev_access_role_rolebinding.yaml -n team1
 ```
 
 ##  Allow devops group to list, describe, create & delete pods in any namespace.
@@ -239,14 +253,12 @@ Now check the access of the user2 by following command
 ```
 kubectl --context=user2-context get pods -A
 ```
-
+Delete the above created clusterRole and clusterRoleBinding by following command
+```
+kubectl delete -f devops_access_role_rolebinding.yaml
+```
 
 ## Cleanup
-
-Delete all the role, clusterrole, rolebinding and clusterrolebinding by following command
-```
-kubectl delete -f devops_access_role_rolebinding.yaml -f dev_access_role_rolebinding.yaml -f user1_readonly_clusterrole_clusterrolebinding.yaml -f user1_readonly_role_rolebinding.yaml
-```
 
 Switch from the current namespaces to any other and delete the namespace which we have created above team1
 ```
