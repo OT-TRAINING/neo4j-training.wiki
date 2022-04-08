@@ -216,7 +216,7 @@ Verify the access of the service account by [create, get, delete] the pod with d
 
 Creating the Pod
 ```
-kubectl --context=debug-sa-context apply -f sa/pod.yaml
+kubectl --context=debug-sa-context apply -f pod.yaml
 ```
 Output will be like
 ```
@@ -225,7 +225,7 @@ Error from server (Forbidden): error when creating "sa/pod.yaml": pods is forbid
          
 ```
 ```
-kubectl --context=jenkins-sa-context apply -f sa/pod.yaml
+kubectl --context=jenkins-sa-context apply -f pod.yaml
 ```
 Output will be like
 ```
@@ -257,7 +257,7 @@ jenkins-busybox   1/1     Running   0
 
 Deleting the Pod
 ```
-kubectl --context=debug-sa-context delete -f sa/pod.yaml
+kubectl --context=debug-sa-context delete -f pod.yaml
 ```
 Output will be like
 ```
@@ -266,7 +266,7 @@ Error from server (Forbidden): error when deleting "sa/pod.yaml": pods "debug-bu
 ```
 
 ```
-kubectl --context=jenkins-sa-context delete -f sa/pod.yaml
+kubectl --context=jenkins-sa-context delete -f pod.yaml
 ```
 Output will be like
 ```
