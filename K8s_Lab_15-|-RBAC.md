@@ -67,7 +67,7 @@ Error from server (Forbidden): pods is forbidden: User "team1" cannot list resou
 ```
 Here for the user team1 doesn't have any role to get the pod
 
-Now, we will create the role and rolebinding for the team1 to get the pod
+Now, we will create the role and roleBinding for the team1 to get the pod
 ```
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
@@ -91,11 +91,11 @@ roleRef:
   name: read-only
   apiGroup: ""
 ```
-Save above manifest as team1_readonly_role_rolebinding.yaml
+Save above manifest as team1_readonly_role_roleBinding.yaml
 
-Now create the role and rolebinding by following command
+Now create the role and roleBinding by following command
 ```
-kubectl apply -f team1_readonly_role_rolebinding.yaml -n team1
+kubectl apply -f team1_readonly_role_roleBinding.yaml -n team1
 ```
 Now check the access of the team1 by following command
 ```
@@ -107,7 +107,7 @@ No resources found in team1 namespace.
 ```
 Delete the above role and roleBinding by following command
 ```
-kubectl delete -f team1_readonly_role_rolebinding.yaml -n team1
+kubectl delete -f team1_readonly_role_roleBinding.yaml -n team1
 
 ```
 ##  Allow a user to list, describe, create & delete pods in any namespace.
@@ -122,7 +122,7 @@ Error from server (Forbidden): pods is forbidden: User "team1" cannot list resou
 ```
 Here for the user team1 doesn't have any role to get the pod in all the namespaces
 
-Now, we will create the clusterrole and clusterrolebinding for the team1 to get the pod from all the namespaces
+Now, we will create the clusterRole and clusterRoleBinding for the team1 to get the pod from all the namespaces
 ```
 kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
@@ -146,11 +146,11 @@ roleRef:
   name: read-only
   apiGroup: ""
 ```
-Save above manifest as team1_readonly_clusterrole_clusterrolebinding.yaml
+Save above manifest as team1_clusterRole_clusterRoleBinding.yaml
 
-Now create the clusterrole and clusterrolebinding by following command
+Now create the clusterrole and clusterRoleBinding by following command
 ```
-kubectl apply -f team1_readonly_clusterrole_clusterrolebinding.yaml -n team1
+kubectl apply -f team1_clusterRole_clusterRoleBinding.yaml -n team1
 ```
 Now check the access of the team1 by following command
 ```
@@ -159,7 +159,7 @@ kubectl --context=team1-context get pods -A
 
 Delete the above created clusterRole and clusterRoleBinding by following command
 ```
-kubectl delete -f team1_readonly_clusterrole_clusterrolebinding.yaml
+kubectl delete -f team1_clusterRole_clusterRoleBinding.yaml
 ```
 
 ## Cleanup
