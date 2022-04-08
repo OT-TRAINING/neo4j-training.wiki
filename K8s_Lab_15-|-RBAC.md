@@ -198,7 +198,7 @@ Make sure from your mentor that your second user in devops group
 ```
 
 ```
-kubectl --context=user2-context get pods
+kubectl --context=user2-context get pods -A
 ```
 Output will be like:
 ```
