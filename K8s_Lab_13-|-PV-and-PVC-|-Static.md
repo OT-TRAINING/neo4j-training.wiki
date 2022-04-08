@@ -162,7 +162,7 @@ spec:
           emptyDir: {}  
         - name: db-storage
           persistentVolumeClaim:
-          claimName: abs-pvc-<team-name>
+            claimName: abs-pvc-<team-name>
         
       nodeSelector:
         topology.kubernetes.io/zone: us-west-2c
