@@ -62,8 +62,10 @@ spec:
 ```bash
 $ kubectl apply -f pvc.yml
 $ kubectl get pvc
-NAME      STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-aws-pvc   Bound    aws-pv   10Gi       RWO            gp2            5m34s
+NAME            STATUS    VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+aws-pvc-team1   Pending   aws-pv-team1   0                         gp2            22s
+
+
 ```
 
 
@@ -106,8 +108,20 @@ spec:
 ```bash
 $ kubectl apply -f pv.yml
 $ kubectl get pv
-NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY     STATUS          CLAIM      STORAGECLASS  REASON   AGE
-aws-pv-hunt  10Gi       RWO            Retain           Available    default/aws-pvc   gp2                 5m2s
+NAME           CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS        CLAIM                   STORAGECLASS   REASON   AGE
+aws-pv-team1   5Gi        RWO            Retain           Available                             gp2                     13s
+
+```
+Now again check  the pvc status 
+
+Run the below command
+```
+kubectl get pvc
+```
+Output:Now it will show in  bound state and showing the capcity 5GiB as provide in its manifest while creating it.
+```
+NAME            STATUS   VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+aws-pvc-team1   Bound    aws-pv-team1  5Gi        RWO            gp2            8m59s
 ```
 
 ### Claim the volume in MySQL deployment.
@@ -148,7 +162,7 @@ spec:
         persistentVolumeClaim:
           claimName: aws-pvc-<team-name>
       nodeSelector:
-        zone: "us-west-2c"
+        topology.kubernetes.io/zone: us-west-2c
 ```
 ```bash
 $ kubectl apply -f sql-deploy.yml
