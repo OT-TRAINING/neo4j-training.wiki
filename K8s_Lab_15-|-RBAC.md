@@ -131,7 +131,7 @@ metadata:
 rules:
 - apiGroups: ["", "extensions", "apps"]
   resources: ["pods"]
-  verbs: ["get", "list", "watch" , "create", "delete"]
+  verbs: ["get", "list", "watch" , "create"]
 ---
 kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
