@@ -133,8 +133,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: empms-db-pv-team7
-  name: empms-db-pv-team7
+    app: empms-db-pv-<team-name>
+  name: empms-db-pv-<team-name>
 spec:
   replicas: 1
   selector:
@@ -162,7 +162,7 @@ spec:
           emptyDir: {}  
         - name: db-storage
           persistentVolumeClaim:
-          claimName: abs-pvc-team7
+          claimName: abs-pvc-<team-name>
         
       nodeSelector:
         topology.kubernetes.io/zone: us-west-2c
