@@ -158,11 +158,11 @@ spec:
         - mountPath: /var/lib/mysql
           name: shared-logs
       volumes:
-        - name: shared-logs
-          emptyDir: {}  
-        - name: db-storage
-          persistentVolumeClaim:
-            claimName: abs-pvc-<team-name>
+      - name: shared-logs
+         emptyDir: {}  
+      - name: db-storage
+        persistentVolumeClaim:
+          claimName: abs-pvc-<team-name>
         
       nodeSelector:
         topology.kubernetes.io/zone: us-west-2c
