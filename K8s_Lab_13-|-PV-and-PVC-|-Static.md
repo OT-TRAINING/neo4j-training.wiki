@@ -133,8 +133,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: empms-db-pv-<team-name>
-  name: empms-db-pv-<team-name>
+    app: empms-db-pv-team7
+  name: empms-db-pv-team7
 spec:
   replicas: 1
   selector:
@@ -156,11 +156,14 @@ spec:
           value: attendancedb
         volumeMounts:
         - mountPath: /var/lib/mysql
-          name: db-storage
+          name: shared-logs
       volumes:
-      - name: db-storage
-        persistentVolumeClaim:
-          claimName: aws-pvc-<team-name>
+        - name: sharedlogs
+          emptyDir: {}  
+        - name: db-storage
+          persistentVolumeClaim:
+          claimName: aws-pvc-team7
+        
       nodeSelector:
         topology.kubernetes.io/zone: us-west-2c
 ```
